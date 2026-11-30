@@ -1,0 +1,26 @@
+"""HAEBOT Prototype C - shared parameters. Units mm. Frame: X across arm, Y up, Z elbow->wrist."""
+SERVO   = dict(L=45.2, W=24.7, H=35.0)      # Feetech STS3215, published
+FIT     = dict(x=1.0, z=0.8, y=0.6)          # clearance around the servo body
+POCKET  = dict(X=SERVO["L"]+FIT["x"], Z=SERVO["W"]+FIT["z"], Y=SERVO["H"]+FIT["y"])  # 46.2 x 25.5 x 35.6
+NS      = 5
+RIB     = 4.5
+PITCH   = POCKET["Z"] + RIB                  # 30.0
+FLOOR   = 4.0
+WALL    = 3.5                                # back wall / clamp bar thickness
+LIP     = 1.2                                # retaining lip overhang at the pocket top
+DRUM    = dict(OD=24.0, T=10.0, HUB_D=18.0, HUB_T=1.5, GROOVE_W=3.0, GROOVE_D=2.5)
+PLATE_X = POCKET["X"]/2 + WALL               # 26.6 -> half width of the spine
+Y_FLOOR = 0.0
+Y_SERVO = FLOOR                              # 4.0  servo underside
+Y_TOP   = Y_SERVO + POCKET["Y"]              # 39.6 servo top face
+Y_LIP   = Y_TOP + LIP                        # 40.8
+Y_RIB   = Y_TOP + DRUM["T"] + 2.0            # 51.6 rib height, guards the drums
+Z0      = 0.0
+PLATE_Z = NS*PITCH + RIB                     # 154.5
+FLANGE_T = 6.0                               # elbow mounting flange thickness
+GUIDE_T  = 7.0                               # tendon guide block at the wrist end
+# base
+BASE = dict(X=240.0, Y=160.0, H=65.0, WALL=3.0, FLOOR=4.0, CHAMFER=8.0, LID=4.0)
+PSU  = dict(X=210.0, Y=110.0, Z=30.0)        # MeanWell LRS-350-12 envelope from the STEP
+CTRL = dict(X=100.0, Y=60.0, Z=21.6)         # controller envelope from the STEP
+P1S  = 256.0                                 # Bambu P1S build volume
