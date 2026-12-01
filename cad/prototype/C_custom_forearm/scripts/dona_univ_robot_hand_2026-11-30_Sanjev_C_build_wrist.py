@@ -3,7 +3,7 @@ dia 8 cross hole) to the forearm. Forearm frame (same as the servo plate and she
   plug   - fills the shell-top opening; the two shell halves close around it, 4 x M3 radial
   collar - sits on the shell rim; the flat prong tips seat on it
   cheeks - two tongues inside the prongs, M8 bolt through prongs + cheeks; centre left open for tendons
-  pockets- the collar is cut to the prong tips, so the hand cannot rock on the bolt"""
+  lock   - flat cheek tops bear on the flat underside of the wrist body, so the hand cannot nod"""
 import sys,json,pickle,shutil,os,numpy as np,trimesh
 sys.path.insert(0,'/root/work/v2'); import params as P
 from util import U,Dif,Int,blk,ext,fix,report
@@ -43,11 +43,11 @@ for g in p.polygons_full:
         c=np.array(r.coords); w=(T@np.c_[c,np.zeros(len(c)),np.ones(len(c))].T).T[:,:3]
         if w[:,2].min()<zt+14: hole=(w.min(0)+w.max(0))/2
 by,bz=float(hole[1]),float(hole[2])
-cheeks=[blk(gap[0]+W["FIT"],gap[0]+W["FIT"]+W["CHEEK"],y0+0.3,y1-0.3,zt-0.1,zt+W["TONGUE_H"]+8.0),
-        blk(gap[1]-W["FIT"]-W["CHEEK"],gap[1]-W["FIT"],y0+0.3,y1-0.3,zt-0.1,zt+W["TONGUE_H"]+8.0)]
-# pocket walls round the prong tips (palm side and outer sides), 7 mm high
-wallz=7.0; pock=[blk(xl.min()-4,gap[0]+W["FIT"]+1.5,y0-0.2,y1+3.5,zt-0.1,zt+wallz), blk(gap[1]-W["FIT"]-1.5,xr.max()+4,y0-0.2,y1+3.5,zt-0.1,zt+wallz)]
-body=U([plug,collar]+cheeks+pock)
+cheeks=[blk(gap[0]+W["FIT"],gap[0]+W["FIT"]+W["CHEEK"],y0+0.3,y1-0.3,zt-0.1,zt+W["TONGUE_H"]),
+        blk(gap[1]-W["FIT"]-W["CHEEK"],gap[1]-W["FIT"],y0+0.3,y1-0.3,zt-0.1,zt+W["TONGUE_H"])]
+# cheek tops are flat, 0.2 below the flat underside of the wrist body (measured 16.5 above the prong tips):
+# that face on both sides of the bolt is what stops the hand nodding
+body=U([plug,collar]+cheeks)
 cuts=[]
 for dx in (-0.35,0.35):
     for dy in (-0.35,0.35):

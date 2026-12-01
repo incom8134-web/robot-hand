@@ -106,12 +106,12 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 447 cm³ solid.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 445 cm³ solid.
 
 ## Wrist joint — added 2026-12-01
 
 Before this the hand only rested on top of the forearm; nothing held it. New part
-**`print/2_forearm/16_wrist_block.stl`** (12.4 cm³) joins them:
+**`print/2_forearm/16_wrist_block.stl`** (10.5 cm³) joins them:
 
 - **Plug** fills the opening at the top of the two forearm shells. It is wider at the bottom
   than the opening, so once the shell halves are closed around it, it cannot pull out
@@ -122,10 +122,10 @@ Before this the hand only rested on top of the forearm; nothing held it. New par
 - **Two cheeks** go up inside the prongs. One **M8 bolt, about 60 mm, with a nut** passes
   through prong, cheek, cheek, prong on the hand's own Ø8 wrist hole. The middle is left
   open (19 mm wide) so the five tendons pass around the bolt into the hand.
-- **Lock:** the prong tips are round, so a bolt alone would let the hand nod. The cheek tops
-  are cut to bear on the wrist body between the prongs. Rocking the hand on the bolt in
-  the model collides from about ±2° either way (0.35 mm printed clearance); the M8 nut
-  clamps out the rest.
+- **Lock:** the prong tips are round, so a bolt alone would let the hand nod. The underside
+  of the wrist body between the prongs is flat, 16.5 mm above the tips; the two cheeks are
+  flat-topped 0.2 mm below it, on both sides of the bolt. Rocking the hand on the bolt in
+  the model collides from about ±2° either way; tightening the M8 nut clamps out the rest.
 
 To seat it, the hand moved 4 mm up and is now centred on the forearm top
 (it used to hang 13 mm off the back). Overall height 450 mm.

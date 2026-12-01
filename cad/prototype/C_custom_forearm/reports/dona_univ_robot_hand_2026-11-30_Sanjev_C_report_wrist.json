@@ -60,25 +60,25 @@
   "block_vs_all_hand": 0.0,
   "hand_vs_shells": 0.0
  },
- "volume_cm3": 12.39,
+ "volume_cm3": 10.49,
  "extents": [
   61.1,
   31.1,
-  38.5
+  31.3
  ],
  "checks": {
   "rock": [
    {
     "deg": -6,
-    "overlap_mm3": 36.2
+    "overlap_mm3": 14.1
    },
    {
     "deg": -4,
-    "overlap_mm3": 13.5
+    "overlap_mm3": 5.5
    },
    {
     "deg": -2,
-    "overlap_mm3": 0.1
+    "overlap_mm3": 0.0
    },
    {
     "deg": -1,
@@ -94,11 +94,11 @@
    },
    {
     "deg": 4,
-    "overlap_mm3": 11.2
+    "overlap_mm3": 8.9
    },
    {
     "deg": 6,
-    "overlap_mm3": 35.5
+    "overlap_mm3": 22.4
    }
   ],
   "pull": [
@@ -117,6 +117,6 @@
   ],
   "m8_bolt_vs_block_mm3": 0.0,
   "m8_bolt_vs_prongs_mm3": 30.37,
-  "hand_pushed_down_1mm_mm3": 186.0
+  "hand_pushed_down_1mm_mm3": 158.5
  }
 }
