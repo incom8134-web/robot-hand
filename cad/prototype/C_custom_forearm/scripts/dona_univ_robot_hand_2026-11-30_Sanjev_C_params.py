@@ -44,3 +44,7 @@ STANDOFF4 = 3.0                           # no ballast recess: the base MUST be 
 
 # --- wrist block (2026-12-01): joins the hand's two wrist prongs to the forearm ---
 WRIST = dict(COLLAR=4.0, PLUG=11.0, FIT=0.4, CHEEK=6.0, TONGUE_H=16.3, BOLT_D=8.4, SCREW_Z=-5.5)
+
+# --- wrist cuff (2026-12-01, replaces the first wrist block): smooth one-piece transition forearm -> hand ---
+CUFF = dict(Z_CUT=166.0, WALL=3.0, DECK=6.0, SPIGOT=4.0, FIT=0.4, CHEEK=6.0, CHEEK_H=16.3, BOLT_D=8.4,
+            TENDON_D=2.4, ROW=8.0, PITCH=3.8, SCREWS=((-3.0,25.0),(10.5,25.0)))

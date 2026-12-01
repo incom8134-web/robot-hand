@@ -1,84 +1,96 @@
 {
- "shell_rim_z": 196.0,
- "prong_gap_x": [
-  -11.82,
-  20.88
- ],
- "prong_y": [
-  17.1,
-  35.96
- ],
+ "part": "16_wrist_cuff",
+ "z_cut": 166.0,
+ "prong_tips_z": 200.0,
  "bolt": {
-  "dia": 8.4,
+  "thread": "M8",
+  "hole": 8.4,
   "y": 27.17,
   "z": 208.86,
-  "length_needed_mm": 56.0
+  "length_mm": 58
  },
- "hand_shift_from_previous": {
-  "y": 17.1,
-  "z_raise": 4.0
- },
- "screws": [
-  {
-   "side": -1,
-   "y": 20.5,
-   "z": 190.5,
-   "shell_wall_mm": 12.5,
-   "wall_under_head_mm": 4.0,
-   "thread_in_plug_mm": 12.0
-  },
-  {
-   "side": -1,
-   "y": 32.5,
-   "z": 190.5,
-   "shell_wall_mm": 7.6,
-   "wall_under_head_mm": 4.0,
-   "thread_in_plug_mm": 12.0
-  },
-  {
-   "side": 1,
-   "y": 20.5,
-   "z": 190.5,
-   "shell_wall_mm": 10.0,
-   "wall_under_head_mm": 4.0,
-   "thread_in_plug_mm": 12.0
-  },
-  {
-   "side": 1,
-   "y": 32.5,
-   "z": 190.5,
-   "shell_wall_mm": 11.4,
-   "wall_under_head_mm": 4.0,
-   "thread_in_plug_mm": 12.0
-  }
+ "tendon_holes": [
+  [
+   -3.1,
+   19.2
+  ],
+  [
+   0.7,
+   19.2
+  ],
+  [
+   4.5,
+   19.2
+  ],
+  [
+   8.3,
+   19.2
+  ],
+  [
+   12.1,
+   19.2
+  ],
+  [
+   -3.1,
+   35.2
+  ],
+  [
+   0.7,
+   35.2
+  ],
+  [
+   4.5,
+   35.2
+  ],
+  [
+   8.3,
+   35.2
+  ],
+  [
+   12.1,
+   35.2
+  ]
  ],
+ "plate_screws": [
+  [
+   -3.0,
+   25.0
+  ],
+  [
+   10.5,
+   25.0
+  ]
+ ],
+ "wall": 3.0,
  "interference_mm3": {
-  "block_vs_shells": 0.0,
-  "block_vs_plate": 0.0,
-  "block_vs_wrist": 0.0,
-  "block_vs_hand_cover": 0.0,
-  "block_vs_all_hand": 0.0,
-  "hand_vs_shells": 0.0
+  "cuff_vs_shells": 0.0,
+  "cuff_vs_plate": 0.0,
+  "cuff_vs_wrist": 0.0,
+  "cuff_vs_hand_cover": 0.0,
+  "cuff_vs_whole_hand": 0.0,
+  "hand_vs_shells": 0.0,
+  "tendons_vs_cuff": 0.01
  },
- "volume_cm3": 10.49,
+ "volume_cm3": 41.62,
  "extents": [
-  61.1,
-  31.1,
-  31.3
+  69.4,
+  50.0,
+  54.3
  ],
+ "watertight": true,
  "checks": {
   "rock": [
    {
     "deg": -6,
-    "overlap_mm3": 14.1
+    "overlap_mm3": 20.6
    },
    {
     "deg": -4,
-    "overlap_mm3": 5.5
+    "overlap_mm3": 10.8
    },
    {
     "deg": -2,
-    "overlap_mm3": 0.0
+    "overlap_mm3": 1.7
    },
    {
     "deg": -1,
@@ -86,37 +98,37 @@
    },
    {
     "deg": 1,
-    "overlap_mm3": 0.0
-   },
-   {
-    "deg": 2,
     "overlap_mm3": 0.2
    },
    {
+    "deg": 2,
+    "overlap_mm3": 10.6
+   },
+   {
     "deg": 4,
-    "overlap_mm3": 8.9
+    "overlap_mm3": 43.5
    },
    {
     "deg": 6,
-    "overlap_mm3": 22.4
+    "overlap_mm3": 77.4
    }
   ],
   "pull": [
    {
     "up_mm": 1,
-    "overlap_with_shells_mm3": 270
+    "overlap_with_shells_mm3": 0
    },
    {
     "up_mm": 3,
-    "overlap_with_shells_mm3": 1246
+    "overlap_with_shells_mm3": 0
    },
    {
     "up_mm": 6,
-    "overlap_with_shells_mm3": 1276
+    "overlap_with_shells_mm3": 0
    }
   ],
-  "m8_bolt_vs_block_mm3": 0.0,
+  "m8_bolt_vs_cuff_mm3": 0.0,
   "m8_bolt_vs_prongs_mm3": 30.37,
-  "hand_pushed_down_1mm_mm3": 158.5
+  "hand_pushed_down_1mm_mm3": 293.0
  }
 }

@@ -37,7 +37,7 @@ named,hand_report=hreal.build(); hand_parts=[m for _,m in named]
 WP=pickle.load(open('/root/work/v2/wrist_place.pkl','rb'))                # hand seated on the wrist block
 for n,p in named:
     q=p.copy(); q.apply_transform(WP["HAND"]); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); ent.append(("hand_"+n,q))
-ent.append(("wrist_block",place(trimesh.load(f"{OUT}/wrist_block.stl"))))
+ent.append(("wrist_cuff",place(trimesh.load(f"{OUT}/wrist_cuff.stl"))))
 sc=trimesh.Scene()
 for n,m in ent: sc.add_geometry(m,node_name=n,geom_name=n)
 sc.export(f"{OUT}/asm_P3_full_arm.glb")

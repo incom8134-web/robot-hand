@@ -21,3 +21,9 @@ Superseded 2026-12-01 - also delete:
 
 Superseded 2026-12-01 (second pass) - nothing new to delete. The base STLs, images, reports
 and scripts were overwritten in place with the 132 x 92 x 41 base and the corrected hand cover.
+
+Superseded 2026-12-01 (wrist cuff):
+  print/2_forearm/16_wrist_block.stl
+  images/dona_univ_robot_hand_2026-11-30_Sanjev_C_img_13_wrist_block.png
+  images/dona_univ_robot_hand_2026-11-30_Sanjev_C_img_11_palm_cover_orientation.png
+  scripts/dona_univ_robot_hand_2026-11-30_Sanjev_C_check_thumb.py
