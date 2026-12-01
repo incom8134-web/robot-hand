@@ -16,7 +16,7 @@ Layer height, infill and material are **not decided** — TODO after the first t
 | Part | Orientation | Supports |
 |---|---|---|
 | `10_servo_plate` | as modelled, mounting flange on the bed | pocket roofs bridge between ribs; check the lane holes are open |
-| `11_clamp_bar` | flat | none |
+| `11_clamp_bar_left`, `_right` | flat | none |
 | `12_`, `13_forearm_shell` | standing, cut end up | likely none; thin wall |
 | `14_tendon_drum` | horn face down | grooves are small overhangs, print slowly |
 | `16_wrist_cuff` | spigot down | **supports inside**, under the top deck |
@@ -28,7 +28,7 @@ Layer height, infill and material are **not decided** — TODO after the first t
 
 ## After printing
 
-- Run a 2 mm drill through the tendon lane holes and an 8 mm drill through the wrist prong holes.
-- The lane holes are Ø2.2 so a 2 mm PTFE tube can be pressed in. Fit one in the first hole each line meets.
+- Run a 1.8 mm drill through the tendon guide holes and an 8 mm drill through the wrist prong holes.
+- **Before printing the plate**, check with a real STS3215 and its cable that the plug fits under the servo (about 8 mm of room, about 6 mm under the wrist-end servo).
 - `20_base_pan` has the DC jack hole (Ø8) and USB slot in its rear wall. Check them against your parts
   **before** printing.

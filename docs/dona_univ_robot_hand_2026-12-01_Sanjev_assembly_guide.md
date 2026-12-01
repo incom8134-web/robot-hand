@@ -21,19 +21,24 @@ The hand itself (fingers, thumb, palm) goes together as in the official
 
 ![Servo plate](../assets/Servo_Plate.png)
 
-1. Drop the five STS3215 into the plate pockets, shaft up, and close them with the clamp bar (M3 into each rib).
-2. Press a drum on each servo spline and fix it with the horn screw.
-3. Servo order from the elbow end: **thumb, index, middle, ring, pinky**.
+1. The plate holds the servos **2 + 2 + 1**: two at the elbow end, two in the middle, one on the right at the wrist end.
+   Each stands shaft up, long side along the arm, **horn end toward the wrist**.
+2. Plug the cable into each servo first (the plugs are on the bottom face), then slide the servo in from its outer side
+   under the two lips. Lead the cables out through the open floor.
+3. Close the left pockets with `11_clamp_bar_left` and the right pockets with `11_clamp_bar_right` (M3 into each rib).
+4. Press a drum on each servo spline and fix it with the horn screw.
+5. Which servo drives which finger: elbow-left **thumb**, elbow-right **pinky**, middle-left **index**,
+   middle-right **middle**, wrist-end **ring**.
 
 ## 3. Tendons
 
 ![Tendon system](../assets/Tendon_System.png)
 
 1. Each finger has two lines. Tie one in each drum groove: knot in the top-face hole, clamp with the small screw.
-2. Wind them **opposite ways** round the drum.
-3. Lead both lines of a servo through its own lane of holes in every rib ahead of it and through the top deck.
-   Upper row = closing line, lower row = opening line.
-4. The servo nearest the wrist uses the lane nearest the drums.
+2. Wind them **opposite ways** round the drum, so one leaves from each side of the drum, both toward the wrist.
+3. Lines from the two elbow-end servos and the middle-right servo go through the guide hole in the next rib, which steps
+   them sideways clear of the drums ahead. The other lines run straight.
+4. Every line then passes through its own hole in the last rib and the top deck.
 
 ## 4. Wrist
 

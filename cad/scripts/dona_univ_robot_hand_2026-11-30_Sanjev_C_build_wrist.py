@@ -64,8 +64,8 @@ for dx in (-0.35,0.35):
     for dy in (-0.35,0.35): q=wl.copy(); q.apply_translation([dx,dy,-0.15]); cuts.append(q)
 bolt=trimesh.creation.cylinder(radius=C["BOLT_D"]/2,height=90,sections=48); bolt.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,1,0])); bolt.apply_translation([xm,by,bz]); cuts.append(bolt)
 import tendons
-TP=tendons.paths(xm,by,ZTOP,C["DECK"],C["ROW"],C["PITCH"]); TEND=[(p[3][0],p[3][1]) for p in TP.values()]
-for p in TP.values(): cuts.append(tendons.tubes(p[2:4],1.4))                      # clearance where a line crosses the cuff wall on its way in
+TP,TINFO=tendons.paths(xm,by,ZTOP,C["DECK"],C["ROW"],C["PITCH"]); TEND=[(v["pts"][-2][0],v["pts"][-2][1]) for v in TP.values()]
+for v in TP.values(): cuts.append(tendons.tubes(v["pts"][-3:-1],1.4))                      # clearance where a line crosses the cuff wall on its way in
 cuts+=[cylZ(C["TENDON_D"]/2,ZTOP-C["DECK"]-1,ZTOP+1,x,y) for x,y in TEND]
 for x,y in C["SCREWS"]:
     cuts.append(cylZ(1.7,ZC-C["SPIGOT"]-1,ZC+2,x,y)); cuts.append(cylZ(3.25,ZTOP-C["DECK"]-1,ZTOP+1,x,y))    # M3 clearance in the bar, driver access through the deck
@@ -75,8 +75,8 @@ report("wrist_cuff",cuff); cuff.export(f"{OUT}/wrist_cuff.stl")
 pl=fix(Dif(PL,[cylZ(1.25,PL.bounds[1,2]-6.5,PL.bounds[1,2]+1,x,y) for x,y in C["SCREWS"]])); report("servo_plate (+2 pilots)",pl); pl.export(f"{OUT}/servo_plate.stl")
 pickle.dump(dict(HAND=HAND,ZT=ZT),open('/root/work/v2/wrist_place.pkl','wb'))
 # ---- checks ----
-rub=sum(float(Int(tendons.tubes(p,P.TENDON["LINE_D"]/2),cuff).volume) for p in TP.values())
-pickle.dump(TP,open('/root/work/v2/tendon_paths.pkl','wb'))
+rub=sum(float(Int(tendons.tubes(v["pts"],P.TENDON["LINE_D"]/2),cuff).volume) for v in TP.values())
+pickle.dump(dict(paths=TP,info=TINFO),open('/root/work/v2/tendon_paths.pkl','wb')); print('tendon assignment',TINFO)
 handall=trimesh.util.concatenate(list(hand.values())); sh=trimesh.util.concatenate(list(shells.values()))
 rep=dict(part="16_wrist_cuff",z_cut=ZC,prong_tips_z=ZTOP,bolt=dict(thread="M8",hole=C["BOLT_D"],y=round(by,2),z=round(bz,2),length_mm=round(float(xr.max()-xl.min())+12)),
   tendon_holes=[[round(x,1),round(y,1)] for x,y in TEND],plate_screws=[list(q) for q in C["SCREWS"]],wall=C["WALL"],

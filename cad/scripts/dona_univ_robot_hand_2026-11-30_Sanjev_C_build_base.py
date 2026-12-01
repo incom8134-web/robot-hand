@@ -60,11 +60,11 @@ for s in (-1,1):
             c=trimesh.creation.cylinder(radius=P.VENT2_D/2,height=20,sections=20)
             c.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,1,0]))
             c.apply_translation([s*B["X"]/2,y,z]); cuts.append(c)
-pan=fix(Dif(pan,cuts)); report("base_pan (v5)",pan); pan.export(f"{OUT}/base_pan.stl")
+pan=fix(Dif(pan,cuts)); report("base_pan (v6)",pan); pan.export(f"{OUT}/base_pan.stl")
 
 # ---------------- lid ----------------
-lid=U([ext(rr(B["X"],B["Y"],B["CORNER"]),B["LID"]), ext(rr(62,56,8),B["PAD"],B["LID"])])
-lcuts =[ext(rr(48,46,6),1.4,B["LID"]+B["PAD"]-1.4+0.001)]          # shallow seat for the flange
+lid=U([ext(rr(B["X"],B["Y"],B["CORNER"]),B["LID"]), ext(rr(66,60,6),B["PAD"],B["LID"])])
+lcuts =[blk(-28.4,28.4,-25.4,25.4,B["LID"]+B["PAD"]-1.8,B["LID"]+B["PAD"]+1)]   # seat for the 56 x 50 arm flange, 1.8 deep, 0.4 clear all round
 lcuts+=[cylZ(2.2,-2,20,x,y) for x,y in COL]                        # M4 arm flange
 lcuts.append(cylZ(9.0,-2,20,0,0))                                  # cable pass-through
 lcuts+=[cylZ(2.2,-2,20,x,y) for x,y in MNT]                        # M3 lid screws
@@ -74,7 +74,7 @@ lb=logo.bounds; W=16.0; s=W/(lb[2]-lb[0])
 logo=affinity.scale(logo,s,s,origin=(0,0)); logo=affinity.translate(logo,-logo.centroid.x,-logo.centroid.y)
 LOGO_AT=(-B["X"]/2+22.0,0.0); logo=affinity.translate(logo,*LOGO_AT)
 lcuts.append(ext(logo,1.0,B["LID"]+B["PAD"]-0.6))
-lid=fix(Dif(lid,lcuts)); report("base_lid (v5)",lid); lid.export(f"{OUT}/base_lid.stl")
+lid=fix(Dif(lid,lcuts)); report("base_lid (v6)",lid); lid.export(f"{OUT}/base_lid.stl")
 
 TOT=B["H"]+B["LID"]+B["PAD"]
 json.dump(dict(base=B,ballast=BAL,standoff=SO,pcb=PCB,rear_wall=dict(dc_jack_x=-13.0,slot_x=[3.0,17.0],z=ZP),boltdown=dict(dia=P.BOLTDOWN,at=BD),

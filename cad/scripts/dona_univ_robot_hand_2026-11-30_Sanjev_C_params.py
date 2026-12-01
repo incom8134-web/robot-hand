@@ -56,3 +56,15 @@ TENDON = dict(DRUM_X=12.6, GROOVE_R=9.5, GROOVE_W=2.6, YA=43.4, YB=47.0,      # 
               FINGER=("thumb","index","middle","ring","pinky"))                # servo 0 (elbow end) .. servo 4 (wrist end)
 # lane of servo k: the servo nearest the wrist takes the lane nearest the drums, so a line never crosses a lane in use
 LANE = lambda k: TENDON["LANE_X0"]+(NS-1-k)*TENDON["LANE_PITCH"]
+
+# --- servo layout 2 + 2 + 1 (2026-12-01, replaces the single row). Long side of the servo along the arm,
+#     two side by side, horn end toward the wrist. Outer shell unchanged. ---
+L221 = dict(Y_SERVO=6.0, POCKET_X=25.5, POCKET_Z=46.2, POCKET_Y=35.6, MID=3.0, SIDE=2.5, FLOOR=6.0, SHAFT_FROM_END=10.2,
+            NROW=3, EYE_D=1.8, CENTRE_Y=(43.6,46.2,48.8), SIDE_X=27.5)
+L221["XC"]   = L221["POCKET_X"]/2+L221["MID"]/2                        # 14.25 pocket centre
+L221["HALF"] = L221["XC"]+L221["POCKET_X"]/2+L221["SIDE"]             # 29.5 plate half width (clamp bars outside pockets)
+L221["RIB"]  = (PLATE_Z-3*L221["POCKET_Z"])/4.0
+L221["Y_TOP"]= L221["Y_SERVO"]+L221["POCKET_Y"]                        # 41.6 horn face
+L221["YA"]   = L221["Y_TOP"]+3.8; L221["YB"]=L221["Y_TOP"]+7.4         # groove levels
+# servo index -> (row, side): side -1 left, +1 right
+SERVOS221 = ((0,-1),(0,1),(1,-1),(1,1),(2,1))

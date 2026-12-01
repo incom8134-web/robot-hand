@@ -147,6 +147,48 @@ that bed (measured earlier). The clamp-pocket plate does the same job for this s
 InMoov gear wrist in the video is its rotating-wrist kit, whose files are not in this
 project; `robcap3V2` (the plain InMoov wrist cap) fits the InMoov shells, not this forearm.
 
+## Servo layout 2 + 2 + 1 — 2026-12-01 (replaces the single row of five)
+
+The five servos now stand two side by side, like the InMoov bed, instead of in one row:
+two at the elbow end, two in the middle, one (right side) at the wrist end. Long side of each
+servo along the arm, shaft up, horn end toward the wrist. **The outer shell is unchanged.**
+
+- Measured first: the shell is 64 mm wide inside over the servo height (62 mm at the elbow
+  end). Two pockets (25.5 each), a 3 mm centre wall and two 2.5 mm clamp bars need 59 mm.
+  Three side by side would need about 76 mm and do not fit.
+- `10_servo_plate` is new. Each servo slides in from its outer side under two hold-down lips
+  and is closed by a clamp bar: `11_clamp_bar_left` and `11_clamp_bar_right` (the old single
+  `11_clamp_bar` is gone). Plate and bars are trimmed to stay 0.8 mm inside the shell cavity.
+- **Tendons run the InMoov way now:** the two lines of a drum leave from its two sides, both
+  toward the wrist. Lines from the elbow-end servos step sideways by about 3.5 mm into lanes
+  that pass the next drums: outside them at X ±27.5, and three lanes in the 4.5 mm gap
+  between the two columns. Bend leaving a drum is at most 22° (it was 80° on the opening
+  lines of the single-row layout). Lanes at Y 49 come down to Y 46.5 inside the last rib and
+  deck because the shell narrows toward the wrist.
+- Servo to finger: elbow-left thumb, elbow-right pinky, middle-left index, middle-right
+  middle, wrist-end ring. In each row of the wrist cuff the five holes are taken in the order
+  the lines arrive, so no two lines of a row cross.
+- Checked (`cad/reports/..._C_report_layout.json`, `..._C_report_tendons.json`): plate, clamp
+  bars, servos, drums, shells, cuff and base lid against each other, all 0.0 mm³; all ten
+  lines 0.0 mm³ against everything and at least 1.2 mm from each other.
+- **Fixed on the way:** the arm flange had been overlapping the base lid by 1.7 cm³ since the
+  base was shrunk (the lid seat was smaller than the flange). `21_base_lid` now has a
+  56.8 × 50.8 seat, 1.8 deep. The four flange corners also touched the shell by 2.5 mm³
+  each and are relieved. Neither had been reported before.
+
+**Weak points, not tested:**
+- **Servo plugs.** The STS3215 has its two connectors on the bottom face. The servos now sit
+  6 mm above the plate bottom with the floor open under them, which leaves about 8 mm between
+  the servo and the shell for the plug and the bend of the wire, and only about 6 mm under
+  the wrist-end servo, where the shell is already narrowing. That is tight and is only an
+  estimate from the Feetech model. Check it with a real servo and cable before printing.
+- The opening lines turn 37–48° where they leave the plate deck toward the wrist cuff.
+- The outer lanes sit in thin ears on the ribs (about 0.7 mm of wall at the wrist-end rib).
+- Guide holes are Ø1.8 here (the centre lanes are too close together for Ø2.2 PTFE liners).
+
+The section below describes the earlier single-row routing and is kept for the record; the
+drum, the knot-and-clamp anchoring and the palm/back rows in the cuff are unchanged.
+
 ## Tendon system — InMoov principle, 2026-12-01
 
 Studied from the video "Inmoov hand and forarm (STEP BY STEP tutorial)" by Xander DIY

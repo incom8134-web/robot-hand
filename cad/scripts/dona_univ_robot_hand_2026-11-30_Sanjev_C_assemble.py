@@ -22,14 +22,12 @@ def pl(m):
     q=m.copy(); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); return q
 for nm in ("servo_plate","clamp_bar","forearm_shell_left","forearm_shell_right"):
     ent.append((nm,pl(L(nm))))
-ribs=[(i*P.PITCH,i*P.PITCH+P.RIB) for i in range(P.NS+1)]
-pockets=[(ribs[i][1],ribs[i+1][0]) for i in range(P.NS)]
-dr=L("tendon_drum")
-for i,(a,b) in enumerate(pockets):
-    s=BOX(extents=[P.SERVO["L"],P.SERVO["H"],P.SERVO["W"]]); s.apply_translation([0,P.Y_SERVO+P.SERVO["H"]/2,(a+b)/2])
-    ent.append((f"STS3215_{i}",pl(s)))
-    d=dr.copy(); d.apply_transform(R(-np.pi/2,[1,0,0])); d.apply_translation([12.6,P.Y_TOP,(a+b)/2])
-    ent.append((f"drum_{i}",pl(d)))
+import layout221 as LY
+G=P.L221; dr=L("tendon_drum"); cbm=L("clamp_bar"); cbl=L("clamp_bar_left"); ent.append(("clamp_bar_left",pl(cbl)))
+for k in range(5):
+    x0,x1,a_,b_=LY.pocket(k); sx,sz=LY.shaft(k)
+    s=BOX(extents=[P.SERVO["W"],P.SERVO["H"],P.SERVO["L"]]); s.apply_translation([(x0+x1)/2,G["Y_SERVO"]+P.SERVO["H"]/2,(a_+b_)/2]); ent.append((f"STS3215_{k}",pl(s)))
+    d=dr.copy(); d.apply_transform(R(-np.pi/2,[1,0,0])); d.apply_translation([sx,G["Y_TOP"],sz]); ent.append((f"drum_{k}",pl(d)))
 # ---- hand: every joint on its measured hinge (hand_real.py) ----
 spec2=importlib.util.spec_from_file_location("hreal","/root/work/hand_real.py"); hreal=importlib.util.module_from_spec(spec2); spec2.loader.exec_module(hreal)
 named,hand_report=hreal.build(); hand_parts=[m for _,m in named]
@@ -38,7 +36,7 @@ for n,p in named:
     q=p.copy(); q.apply_transform(WP["HAND"]); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); ent.append(("hand_"+n,q))
 ent.append(("wrist_cuff",place(trimesh.load(f"{OUT}/wrist_cuff.stl"))))
 import tendons
-for n,p in pickle.load(open('/root/work/v2/tendon_paths.pkl','rb')).items(): ent.append((n,place(tendons.tubes(p,0.5))))
+for n,v in pickle.load(open('/root/work/v2/tendon_paths.pkl','rb'))['paths'].items(): ent.append((n,place(tendons.tubes(v['pts'],0.5))))
 spec3=importlib.util.spec_from_file_location("pb","/root/work/v2/place_bolts.py"); pb=importlib.util.module_from_spec(spec3); spec3.loader.exec_module(pb)
 for n,m in pb.build(): ent.append((n,place(m)))
 sc=trimesh.Scene()

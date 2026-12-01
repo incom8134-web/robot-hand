@@ -16,7 +16,7 @@ base are our own design, built around five Feetech STS3215 serial-bus servos.
 
 HAEBOT Hand is:
 - 5 fingers, each driven by its own servo through two tendons (one closes, one opens)
-- 5 × Feetech STS3215 (12 V serial bus), all in the forearm
+- 5 × Feetech STS3215 (12 V serial bus), all in the forearm, arranged 2 + 2 + 1
 - stock InMoov hand, fingers and thumb; custom forearm, wrist cuff and base
 - 450 mm tall on a 132 × 92 × 33 mm base
 - powered from an external 12 V DC adapter; USB for data
@@ -25,9 +25,9 @@ HAEBOT Hand is:
 
 ![Hand overview](assets/Hand_Overview.png)
 
-Each servo carries a two-groove drum. The two lines of each finger run in their own lane of guide
-holes past the other drums, through the wrist cuff and into the hand — the same principle as the
-InMoov forearm.
+Each servo carries a two-groove drum. The two lines of a finger leave from the two sides of the drum,
+pass the drums ahead of them through guide holes, and go through the wrist cuff into the hand —
+the same principle as the InMoov forearm.
 
 ![Tendon system](assets/Tendon_System.png)
 
@@ -61,7 +61,6 @@ The mechanical BOM is not written yet ([`bom/`](bom/) is empty). What the design
 | M4 screws + nuts | 4 | arm to base lid |
 | M3 screws | several | lid, board, clamp bar, wrist cuff |
 | Braided fishing line, about 0.8 mm | — | ten tendons |
-| PTFE tube, 2 mm outside | short pieces | liners for the first guide holes |
 
 Screw lengths and counts are not final. An older controller BOM is in
 [`electronics/version_1/`](electronics/version_1/).
@@ -102,7 +101,7 @@ built yet and there is no firmware in [`firmware/`](firmware/) yet.
 
 Nothing here has been printed or run. The design has known weak points, listed honestly in the
 [design notes](docs/dona_univ_robot_hand_2026-12-01_Sanjev_design_notes.md): the base tips easily and must be screwed down, the wrist
-cuff is held by two M3 screws, and the opening tendons make a sharp turn at their first guide hole.
+cuff is held by two M3 screws, and the room for the servo plugs under the servos is tight.
 Build it expecting to adjust it.
 
 # Project updates
@@ -110,6 +109,7 @@ Build it expecting to adjust it.
 ## To do list
 
 - [ ] Print the spline test coupon and check the drum fit on a real STS3215
+- [ ] Check that the servo plug and cable fit under the servo (8 mm of room, 6 mm at the wrist-end servo)
 - [ ] Measure the real controller board: the base height depends on its tallest part
 - [ ] Check the DC jack and USB cut-outs against the bought parts
 - [ ] Check finger travel against 31 mm of tendon per half turn
