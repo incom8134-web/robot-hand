@@ -48,3 +48,11 @@ WRIST = dict(COLLAR=4.0, PLUG=11.0, FIT=0.4, CHEEK=6.0, TONGUE_H=16.3, BOLT_D=8.
 # --- wrist cuff (2026-12-01, replaces the first wrist block): smooth one-piece transition forearm -> hand ---
 CUFF = dict(Z_CUT=166.0, WALL=3.0, DECK=6.0, SPIGOT=4.0, FIT=0.4, CHEEK=6.0, CHEEK_H=16.3, BOLT_D=8.4,
             TENDON_D=2.4, ROW=8.0, PITCH=3.8, SCREWS=((-3.0,25.0),(10.5,25.0)))
+
+# --- tendon system (2026-12-01), InMoov principle: two lines per servo on a two-groove drum,
+#     every line led through guide holes ("lanes") clear of the other drums ---
+TENDON = dict(DRUM_X=12.6, GROOVE_R=9.5, GROOVE_W=2.6, YA=43.4, YB=47.0,      # A = extend (back of hand), B = flex (palm)
+              LANE_X0=-2.5, LANE_PITCH=-3.5, EYE_D=2.2, LINE_D=0.8,
+              FINGER=("thumb","index","middle","ring","pinky"))                # servo 0 (elbow end) .. servo 4 (wrist end)
+# lane of servo k: the servo nearest the wrist takes the lane nearest the drums, so a line never crosses a lane in use
+LANE = lambda k: TENDON["LANE_X0"]+(NS-1-k)*TENDON["LANE_PITCH"]

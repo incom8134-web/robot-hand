@@ -12,43 +12,43 @@
  "tendon_holes": [
   [
    -3.1,
-   19.2
-  ],
-  [
-   0.7,
-   19.2
-  ],
-  [
-   4.5,
-   19.2
-  ],
-  [
-   8.3,
-   19.2
-  ],
-  [
-   12.1,
-   19.2
+   35.2
   ],
   [
    -3.1,
-   35.2
+   19.2
   ],
   [
    0.7,
    35.2
   ],
   [
+   0.7,
+   19.2
+  ],
+  [
    4.5,
    35.2
+  ],
+  [
+   4.5,
+   19.2
   ],
   [
    8.3,
    35.2
   ],
   [
+   8.3,
+   19.2
+  ],
+  [
    12.1,
    35.2
+  ],
+  [
+   12.1,
+   19.2
   ]
  ],
  "plate_screws": [
@@ -69,66 +69,13 @@
   "cuff_vs_hand_cover": 0.0,
   "cuff_vs_whole_hand": 0.0,
   "hand_vs_shells": 0.0,
-  "tendons_vs_cuff": 0.01
+  "tendons_vs_cuff": 0.0
  },
- "volume_cm3": 41.62,
+ "volume_cm3": 40.93,
  "extents": [
   69.4,
   50.0,
   54.3
  ],
- "watertight": true,
- "checks": {
-  "rock": [
-   {
-    "deg": -6,
-    "overlap_mm3": 20.6
-   },
-   {
-    "deg": -4,
-    "overlap_mm3": 10.8
-   },
-   {
-    "deg": -2,
-    "overlap_mm3": 1.7
-   },
-   {
-    "deg": -1,
-    "overlap_mm3": 0.0
-   },
-   {
-    "deg": 1,
-    "overlap_mm3": 0.2
-   },
-   {
-    "deg": 2,
-    "overlap_mm3": 10.6
-   },
-   {
-    "deg": 4,
-    "overlap_mm3": 43.5
-   },
-   {
-    "deg": 6,
-    "overlap_mm3": 77.4
-   }
-  ],
-  "pull": [
-   {
-    "up_mm": 1,
-    "overlap_with_shells_mm3": 0
-   },
-   {
-    "up_mm": 3,
-    "overlap_with_shells_mm3": 0
-   },
-   {
-    "up_mm": 6,
-    "overlap_with_shells_mm3": 0
-   }
-  ],
-  "m8_bolt_vs_cuff_mm3": 0.0,
-  "m8_bolt_vs_prongs_mm3": 30.37,
-  "hand_pushed_down_1mm_mm3": 293.0
- }
+ "watertight": true
 }

@@ -38,6 +38,8 @@ for x in (-FX+8,FX-8):
 # tendon guide block at the wrist end
 GZ0,GZ1=P.PLATE_Z,P.PLATE_Z+P.GUIDE_T
 parts.append(blk(-XIN,XIN,6.0,46.0,GZ0,GZ1))
+TN=P.TENDON; LANES=[P.LANE(k) for k in range(P.NS)]
+parts.append(blk(-21.0,1.0,40.0,P.Y_RIB,GZ0,GZ1))                        # deck raised to drum level for the lane holes
 body=U(parts)
 cuts=[]
 # floor lightening under each pocket
@@ -61,11 +63,19 @@ for x in (-19.0,19.0):
 # clamp-bar pilot holes, one per rib, 2.5 mm for M3 self-tapping
 for a,b in ribs:
     cuts.append(cylX(1.25,XIN-11,XIN+1,20.0,(a+b)/2))
-# tendon guide holes: 2 rows x 5
-for y in (17.0,33.0):
-    for i in range(5):
-        x=-18.0+i*9.0
-        cuts.append(cylZ(1.3,GZ0-1,GZ1+1,x,y))
+# tendon lanes: servo k's two lines run in lane k through every rib ahead of it and through the deck.
+# Holes are dia 2.2 (takes a 2 mm PTFE liner) with a bell-mouth on the entry face.
+for k in range(P.NS):
+    z0=ribs[k+1][0]
+    for y in (TN["YA"],TN["YB"]):
+        cuts.append(cylZ(TN["EYE_D"]/2,z0-1,GZ1+1,LANES[k],y,24))
+    # first rib a line meets: it arrives from the drum side (+X) at up to 84 deg, so the hole mouth is
+    # rounded over a 4 mm radius on that side instead of a sharp edge
+    for y in (TN["YA"],TN["YB"]):
+        xw=LANES[k]+TN["EYE_D"]/2; Rf=4.0
+        prof=Polygon([(xw,z0-0.01),(xw+Rf,z0-0.01)]+[(xw+Rf-Rf*np.cos(t),z0+Rf-Rf*np.sin(t)) for t in np.linspace(np.pi/2,0,14)])
+        f=extrude_polygon(prof,TN["EYE_D"]); f.apply_transform(np.array([[1,0,0,0],[0,0,1,0],[0,1,0,0],[0,0,0,1.0]]))   # profile (x,z) -> world, thickness along Y
+        f.apply_translation([0,y-TN["EYE_D"]/2,0]); cuts.append(f)
 spine=D(body,cuts)
 spine=max(spine.split(only_watertight=False),key=lambda m:m.volume)
 print(f"servo_plate: {spine.volume/1000:.1f} cm3  extents {np.round(spine.extents,1)}  watertight={spine.is_watertight}")
@@ -92,18 +102,19 @@ def spline_hole(rt=3.01,rr=2.65,z=25,steps=6):
 d=P.DRUM
 hub=CYL(radius=d["HUB_D"]/2,height=d["HUB_T"],sections=64); hub.apply_translation([0,0,d["HUB_T"]/2])
 bodyc=CYL(radius=d["OD"]/2,height=d["T"]-d["HUB_T"],sections=96); bodyc.apply_translation([0,0,d["HUB_T"]+(d["T"]-d["HUB_T"])/2])
-drum=U([hub,bodyc])
-gz=d["HUB_T"]+(d["T"]-d["HUB_T"])/2
-groove=trimesh.creation.annulus(r_min=d["OD"]/2-d["GROOVE_D"],r_max=d["OD"]/2+1,height=d["GROOVE_W"],sections=96)
-groove.apply_translation([0,0,gz])
-bore=extrude_polygon(spline_hole(),d["T"]+4); bore.apply_translation([0,0,-2])
-cb2=CYL(radius=3.25,height=2.6,sections=48); cb2.apply_translation([0,0,d["T"]-1.3+0.001])
-anch=[]
-for s in (0,np.pi):
-    h=CYL(radius=0.75,height=d["T"]+4,sections=20); h.apply_translation([7.5*np.cos(s),7.5*np.sin(s),d["T"]/2]); anch.append(h)
-    sl=BOX(extents=[5.5,1.5,d["GROOVE_W"]]); sl.apply_transform(R(s,[0,0,1]))
-    sl.apply_translation([9.3*np.cos(s),9.3*np.sin(s),gz]); anch.append(sl)
-drum=D(drum,[groove,bore,cb2]+anch)
-print(f"drum      : {drum.volume/1000:.2f} cm3 extents {np.round(drum.extents,1)} watertight={drum.is_watertight}")
+drum=U([hub,bodyc]); GZ=[TN["YA"]-P.Y_TOP,TN["YB"]-P.Y_TOP]                  # groove centres above the horn face
+dc=[]
+for gz in GZ:
+    g=trimesh.creation.annulus(r_min=TN["GROOVE_R"],r_max=d["OD"]/2+1,height=TN["GROOVE_W"],sections=96); g.apply_translation([0,0,gz]); dc.append(g)
+bore=extrude_polygon(spline_hole(),d["T"]+4); bore.apply_translation([0,0,-2]); dc.append(bore)
+cb2=CYL(radius=3.25,height=2.6,sections=48); cb2.apply_translation([0,0,d["T"]-1.3+0.001]); dc.append(cb2)
+# anchors: the line leaves its groove through a slot, drops down a dia 1.5 hole and is knotted on the top face,
+# then clamped under an M2 screw (pilot dia 1.6) beside the hole - as on the InMoov pulley
+for s_,gz in zip((0,np.pi),GZ):
+    h=CYL(radius=0.75,height=d["T"]+4,sections=20); h.apply_translation([7.0*np.cos(s_),7.0*np.sin(s_),d["T"]/2]); dc.append(h)
+    sl=BOX(extents=[5.0,1.5,TN["GROOVE_W"]]); sl.apply_transform(R(s_,[0,0,1])); sl.apply_translation([9.0*np.cos(s_),9.0*np.sin(s_),gz]); dc.append(sl)
+    p=CYL(radius=0.8,height=6.0,sections=20); p.apply_translation([7.0*np.cos(s_+0.6),7.0*np.sin(s_+0.6),d["T"]-3.0+0.01]); dc.append(p)
+drum=D(drum,dc)
+print(f"drum      : {drum.volume/1000:.2f} cm3 extents {np.round(drum.extents,1)} watertight={drum.is_watertight} bodies={len(drum.split(only_watertight=False))}")
 drum.export(os.path.join(OUT,"tendon_drum.stl"))
 coup=D(CYL(radius=9.0,height=4.0,sections=64),[extrude_polygon(spline_hole(),8).apply_translation([0,0,-2]) or None])

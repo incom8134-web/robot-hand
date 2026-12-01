@@ -63,7 +63,9 @@ for d in ((0,0,0),(0,0.5,0),(0,0,-0.6),(0.5,0,0),(-0.5,0,0)): q=cov.copy(); q.ap
 for dx in (-0.35,0.35):
     for dy in (-0.35,0.35): q=wl.copy(); q.apply_translation([dx,dy,-0.15]); cuts.append(q)
 bolt=trimesh.creation.cylinder(radius=C["BOLT_D"]/2,height=90,sections=48); bolt.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,1,0])); bolt.apply_translation([xm,by,bz]); cuts.append(bolt)
-TEND=[(xm+(i-2)*C["PITCH"],by+sgn*C["ROW"]) for sgn in (-1,1) for i in range(5)]
+import tendons
+TP=tendons.paths(xm,by,ZTOP,C["DECK"],C["ROW"],C["PITCH"]); TEND=[(p[3][0],p[3][1]) for p in TP.values()]
+for p in TP.values(): cuts.append(tendons.tubes(p[2:4],1.4))                      # clearance where a line crosses the cuff wall on its way in
 cuts+=[cylZ(C["TENDON_D"]/2,ZTOP-C["DECK"]-1,ZTOP+1,x,y) for x,y in TEND]
 for x,y in C["SCREWS"]:
     cuts.append(cylZ(1.7,ZC-C["SPIGOT"]-1,ZC+2,x,y)); cuts.append(cylZ(3.25,ZTOP-C["DECK"]-1,ZTOP+1,x,y))    # M3 clearance in the bar, driver access through the deck
@@ -73,13 +75,8 @@ report("wrist_cuff",cuff); cuff.export(f"{OUT}/wrist_cuff.stl")
 pl=fix(Dif(PL,[cylZ(1.25,PL.bounds[1,2]-6.5,PL.bounds[1,2]+1,x,y) for x,y in C["SCREWS"]])); report("servo_plate (+2 pilots)",pl); pl.export(f"{OUT}/servo_plate.stl")
 pickle.dump(dict(HAND=HAND,ZT=ZT),open('/root/work/v2/wrist_place.pkl','wb'))
 # ---- checks ----
-s=PL.section(plane_origin=[0,0,PL.bounds[1,2]-2],plane_normal=[0,0,1]); p,T=s.to_2D(); PH=[]
-for g in p.polygons_full:
-    for r in g.interiors:
-        c=np.array(r.coords); w=(T@np.c_[c,np.zeros(len(c)),np.ones(len(c))].T).T[:,:2]; PH.append(w.mean(0))
-PH=sorted(PH,key=lambda q:(round(q[1]),q[0])); TD=sorted(TEND,key=lambda q:(round(q[1]),q[0])); rub=0.0
-for a,b in zip(PH,TD):
-    p0=np.array([a[0],a[1],PL.bounds[1,2]]); p1=np.array([b[0],b[1],ZTOP-C["DECK"]]); seg=trimesh.creation.cylinder(radius=0.5,segment=[p0,p1],sections=10); rub+=float(Int(seg,cuff).volume)
+rub=sum(float(Int(tendons.tubes(p,P.TENDON["LINE_D"]/2),cuff).volume) for p in TP.values())
+pickle.dump(TP,open('/root/work/v2/tendon_paths.pkl','wb'))
 handall=trimesh.util.concatenate(list(hand.values())); sh=trimesh.util.concatenate(list(shells.values()))
 rep=dict(part="16_wrist_cuff",z_cut=ZC,prong_tips_z=ZTOP,bolt=dict(thread="M8",hole=C["BOLT_D"],y=round(by,2),z=round(bz,2),length_mm=round(float(xr.max()-xl.min())+12)),
   tendon_holes=[[round(x,1),round(y,1)] for x,y in TEND],plate_screws=[list(q) for q in C["SCREWS"]],wall=C["WALL"],

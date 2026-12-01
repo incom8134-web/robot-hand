@@ -37,6 +37,8 @@ WP=pickle.load(open('/root/work/v2/wrist_place.pkl','rb'))                # hand
 for n,p in named:
     q=p.copy(); q.apply_transform(WP["HAND"]); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); ent.append(("hand_"+n,q))
 ent.append(("wrist_cuff",place(trimesh.load(f"{OUT}/wrist_cuff.stl"))))
+import tendons
+for n,p in pickle.load(open('/root/work/v2/tendon_paths.pkl','rb')).items(): ent.append((n,place(tendons.tubes(p,0.5))))
 spec3=importlib.util.spec_from_file_location("pb","/root/work/v2/place_bolts.py"); pb=importlib.util.module_from_spec(spec3); spec3.loader.exec_module(pb)
 for n,m in pb.build(): ent.append((n,place(m)))
 sc=trimesh.Scene()

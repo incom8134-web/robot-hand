@@ -106,7 +106,7 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 468 cm³ solid.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 466 cm³ solid.
 
 ## Wrist — smooth cuff, 2026-12-01
 
@@ -121,8 +121,8 @@ ended in a pointed neck. Both are fixed by one new part,
   `10_servo_plate`. You reach them with a driver through two Ø6.5 holes in the cuff top,
   before the hand goes on.
 - **Tendon guide, as on the InMoov:** ten Ø2.4 holes in the cuff top, two rows of five,
-  one row each side of the wrist bolt, directly above the ten holes in the servo plate.
-  A straight line from each plate hole to its cuff hole touches nothing.
+  one row each side of the wrist bolt; the ten lines come up from the lane holes in the
+  servo plate deck (see the tendon section).
 - **Fixing the hand:** two cheeks stand inside the hand's two wrist prongs; one
   **M8 × 60 bolt + nut** goes through prong, cheek, cheek, prong on the hand's own wrist hole.
 - **Lock:** the cheeks are flat-topped 0.2 mm under the flat underside of the wrist body,
@@ -145,9 +145,47 @@ that bed (measured earlier). The clamp-pocket plate does the same job for this s
 InMoov gear wrist in the video is its rotating-wrist kit, whose files are not in this
 project; `robcap3V2` (the plain InMoov wrist cap) fits the InMoov shells, not this forearm.
 
+## Tendon system — InMoov principle, 2026-12-01
+
+Studied from the video "Inmoov hand and forarm (STEP BY STEP tutorial)" by Xander DIY
+(frames sampled through the whole 59 minutes; the spoken track could not be read, so this
+rests on what is shown). What the InMoov does, and what this arm now does the same way:
+
+| InMoov, as built in the video | This arm |
+|---|---|
+| One servo per finger, each with a pulley carrying **two lines** wound opposite ways: one closes the finger, one opens it | `14_tendon_drum` now has **two grooves** (was one): flex and extend |
+| Lines are tied through holes in the pulley and held by a screw | each groove has a slot + Ø1.5 hole to the top face for the knot, and an M2 pilot beside it for a clamp screw |
+| Servos sit in staggered rows so no line runs over another pulley; a guide bar collects the lines | servos stay in line (the shell is unchanged), so every line is led sideways into its own **lane** of guide holes through the ribs, clear of every other drum |
+| Ten lines pass through ten holes at the wrist | ten holes in the plate deck, ten in the wrist cuff |
+| Flex line runs on the palm side of the finger, extend line on the back | flex lanes lead to the palm-side row in the cuff, extend lanes to the back row |
+
+Details (`scripts/..._C_tendons.py`, `..._C_check_tendons.py`, `reports/..._C_report_tendons.json`,
+`images/..._C_img_23_tendon_system.png`):
+
+- Servo order from the elbow: **thumb, index, middle, ring, pinky**. The servo nearest the
+  wrist uses the lane nearest the drums, so a line never crosses a lane already in use.
+- Lanes are 3.5 mm apart at X −2.5 … −16.5, flex at Y 47.0, extend at Y 43.4. Holes are
+  Ø2.2, which takes a 2 mm PTFE liner if the bare PLA wears.
+- Checked for all ten lines: 0.00 mm³ against the plate, clamp bar, servos, other drums,
+  shells and cuff; nearest other line 2.4 mm away.
+- Drum groove radius 9.9 mm to the line centre: 31 mm of line per half turn.
+
+**Weak points, not tested:**
+- The extend line leaves the far side of its drum and turns about 80° into its first guide
+  hole; the flex line turns 20–48°. The hole mouths are rounded to a 4 mm radius there, but
+  this is the place that will wear. Fit PTFE liners in those first holes.
+- Paths inside the hand (through the wrist part's own channels to each fingertip) are the
+  InMoov's own and are not modelled.
+- There is no spring tensioner. Tension is set at the drum knot and by re-zeroing the servo.
+- Nothing has been printed; 31 mm per half turn is not yet compared with real finger travel.
+
+`10_servo_plate` changed again (lane holes, raised deck; pockets and clamp untouched),
+`14_tendon_drum` and `16_wrist_cuff` changed. The STEP and GLB show the ten lines
+(red = flex, blue = extend).
+
 ## STEP assembly and the printed bolts — 2026-12-01
 
-- **`assembly/asm_P3_full_arm.step.zip`** — unzip (113 MB) and open in Fusion 360. 60 named,
+- **`assembly/asm_P3_full_arm.step.zip`** — unzip (113 MB) and open in Fusion 360. 70 named,
   coloured solids in their assembled positions. They are faceted copies of the STLs for
   looking and measuring; print from the STLs, not from this file.
 - **InMoov printed bolts** (from `Bolt_entretoise7`, unmodified) are now in the assembly and
