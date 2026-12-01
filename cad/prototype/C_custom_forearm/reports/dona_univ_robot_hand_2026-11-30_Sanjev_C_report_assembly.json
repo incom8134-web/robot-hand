@@ -188,5 +188,36 @@
   ],
   "ballast_steel_g_approx": 481,
   "warning": "the SMPS was ~1 kg of ballast low in the base; it is gone, so fill the recess or the arm will tip when the hand reaches"
+ },
+ "overall_mm": [
+  172.1,
+  92.0,
+  432.3
+ ],
+ "total_print_cm3": 466.0,
+ "palm_cover": {
+  "fix": "2026-12-01: cover was on the palm side with its segments at the wrist end; now flipped onto the back of the hand",
+  "evidence": "topsurface6 flipped about X meets WristlargeV4's three pilot holes, max residual 0.10 mm; both WristsmallV4 bodies then seat under the cover segments with 0.5 mm3 overlap",
+  "cover_shift_xy": [
+   0.41,
+   8.33
+  ],
+  "interference_mm3": {
+   "cover_vs_wristlarge": 0.0,
+   "cover_vs_wristsmall": 0.0,
+   "cover_vs_forearm": 0.0
+  },
+  "not_verified": "finger cover side and finger curl direction are inferred from the hand cover, not measured"
+ },
+ "stability": {
+  "v3_tip_angle_deg": {
+   "short_axis": 20.9,
+   "long_axis": 28.7
+  },
+  "v2_tip_angle_deg": {
+   "short_axis": 29.2,
+   "long_axis": 39.6
+  },
+  "assumes": "245 g steel ballast, PLA 1.24 g/cm3 solid, servos 55 g, PCB 80 g"
  }
 }

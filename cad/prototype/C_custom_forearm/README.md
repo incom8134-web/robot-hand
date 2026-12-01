@@ -5,7 +5,7 @@ servo plate, under a two-half cosmetic shell, on a small rounded base holding on
 100 × 60 controller. Power is an external DC adapter — there is no mains supply inside. The classic InMoov 18939 right hand sits on top with
 the InMoov engraving removed. No branding on the hand — the Jinie icon is on the base lid only.
 
-Overall 170 × 115 × 437 mm. Nothing has been printed.
+Overall 172 × 92 × 432 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
 
 ---
 
@@ -57,27 +57,41 @@ The STS3215 has no mounting ears and Feetech does not publish its screw-hole pat
   ten Ø2.6 holes in two rows of five.
 - Elbow flange, four M4 at X ±19, Y centre ±16, matching the base lid.
 
-## Base — revised 2026-12-01, no SMPS
+## Base — revised 2026-12-01, no SMPS, small footprint
 
 The LRS-350-12 is gone. Power comes from an **external DC adapter** through a panel-mount
 jack, so no mains enters the product: no IEC inlet, no earth bonding, no mains wiring by a
 qualified person, and far less heat in a printed enclosure.
 
-170 × 115 × 49 mm overall (was 240 × 160 × 72), 12 mm plan radius, 3 mm bullnose.
+**132 × 92 × 41 mm overall** (second revision the same day; before that 170 × 115 × 49, and
+240 × 160 × 72 with the SMPS). 10 mm plan radius, 3 mm bullnose.
 
-- `20_base_pan` — four M3 standoffs for the 100 × 60 board straight on the floor, four lid
-  posts, Ø4 side vents, and a **removable rear service panel** opening.
-- `22_rear_panel` — the panel itself, with a Ø8.0 DC jack hole and a 14 × 11 USB/cable slot.
+The size is set by the contents and cannot go much lower: the 100 × 60 board lying flat needs
+110 × 70 outside before the four lid posts, and the height is 8 floor + 4 standoff + 21.6
+board envelope + 1.4 clearance + 4 lid + 2 pad.
+
+- `20_base_pan` — four M3 standoffs for the board, four lid posts in the corners, Ø4 side
+  vents, the rear service panel opening, and **two Ø5.5 bolt-down holes** at X ±58.
+- `22_rear_panel` — Ø8.0 DC jack hole and a 14 × 11 USB/cable slot.
   **Both are starting points: redrill the panel for the jack and connector you actually buy.**
-  Reprinting one 4.5 cm³ panel is cheap; reprinting the pan is not.
-- `21_base_lid` — recessed arm mount pad (four M4 at X ±19, Y ±16), Ø18 cable pass-through,
-  Jinie icon 20 mm wide, 0.6 mm deep. This is the only logo on the product.
+- `21_base_lid` — arm mount pad (four M4 at X ±19, Y ±16, unchanged, so the servo plate still
+  bolts on), Ø18 cable pass-through, Jinie icon 16 mm wide, 0.6 mm deep. This is the only
+  logo on the product.
 
-### Ballast is not optional
+### Stability — the cost of the smaller base
 
-The SMPS was about a kilogram sitting low, and it was doing real work holding a 437 mm arm
-down. It is gone. The pan has a **130 × 78 × 6 mm recess in its underside** — fill it with a
-steel plate (about 480 g) or equivalent, or the arm will tip when the hand reaches forward.
+Computed from the assembly, solid PLA, servos 55 g, board 80 g:
+
+| base | ballast | tip angle, short axis | long axis |
+|---|---|---|---|
+| 170 × 115 (previous) | 490 g | 29° | 40° |
+| **132 × 92 (this one)** | 245 g | **21°** | 29° |
+| 132 × 92, no ballast | none | 17° | 24° |
+
+The underside recess is now **100 × 62 × 5 mm**, about 245 g of steel. Fit it. Even with it,
+21° is easy to knock over and the fingers pulling hard will rock it, so **screw the base down
+through the two bolt-down holes** (M5 into the bench or into a larger plate) whenever the hand
+is running. Standing free is acceptable for display only.
 
 ### Current and the jack
 
@@ -100,24 +114,28 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 579 cm³ solid,
-roughly 300 g of PLA at 20 % infill.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 466 cm³ solid.
 
-## Hand placement — cross-referenced against Prototype B
+## Hand placement — corrected 2026-12-01
 
-`reference/ref_classic_hand_placed_C.stl` is built by
-`scripts/..._C_build_hand_ref.py`, which is Prototype B's `build_fingers_ref.py` logic with
-the digit and cover positions mirrored in X for the right hand. Checked against
-`B/reference/ref_classic_hand_placed.stl` mirrored in X:
+**The hand cover was on the wrong face.** Earlier revisions copied Prototype B's
+`build_fingers_ref.py`, which puts `topsurface` on the palm side with its two small segments
+at the wrist end. That was wrong in B and was carried into C. It is now placed from the
+parts' own screw holes:
 
-| | bounds |
-|---|---|
-| C right hand | [[−106.1, −128.4, −17.8], [49.0, 59.4, 32.3]] |
-| B left, mirrored | [[−106.1, −128.4, −17.8], [46.6, 59.4, 32.3]] |
+- `topsurface6` flipped about X lands on the three pilot holes in `WristlargeV4` with a
+  maximum residual of **0.10 mm** (shift X +0.41, Y +8.33). No other orientation matches.
+- With the cover there, its two segments sit over the ring and pinky side. The two
+  `WristsmallV4` bodies, unrotated, drop under the segment screw holes with 0.5 mm³ overlap
+  against `WristlargeV4`. Before this they were drawn as a slab under the wrist.
+- Cover against wrist, small pieces and forearm: 0.000 mm³.
 
-Maximum delta **2.36 mm**, entirely in X max, and it is the right palm's own geometry —
-`topsurface6` runs to X 49.0 where mirrored `lefttopsurface4` runs to 46.6. Every digit and
-cover position matches B exactly.
+See `images/..._C_img_11_palm_cover_orientation.png`. `01_palm_top_clean.stl` itself is
+unchanged; only its placement in the assembly and reference STL moved.
+
+**Inferred, not measured:** the five finger covers were moved to the same face as the hand
+cover, and finger curl direction is still as Prototype B drew it. Check both against the
+printed parts. Prototype B's reference STL should not be used for orientation.
 
 ## Palm
 

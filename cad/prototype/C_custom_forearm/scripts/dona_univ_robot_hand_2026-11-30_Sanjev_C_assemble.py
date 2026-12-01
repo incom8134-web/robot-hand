@@ -12,11 +12,11 @@ OUT="/root/work/v2/out"
 L=lambda n: fix(trimesh.load(f"{OUT}/{n}.stl",force="mesh"))
 def T(x=0,y=0,z=0):
     m=np.eye(4); m[:3,3]=[x,y,z]; return m
-B=P.BASE2; PAD=B["H"]+B["LID"]+B["PAD"]; ARM=PAD-1.8-(-P.FLANGE_T)
+B=P.BASE3; PAD=B["H"]+B["LID"]+B["PAD"]; ARM=PAD-1.8-(-P.FLANGE_T)
 ent=[("base_pan",L("base_pan"))]
 lid=L("base_lid"); lid.apply_transform(T(0,0,B["H"])); ent.append(("base_lid",lid))
-rp=L("rear_panel"); rp.apply_transform(T(0,B["Y"]/2-B["WALL"],12.0)); ent.append(("rear_panel",rp))
-pcb=BOX(extents=[100.0,60.0,21.6]); pcb.apply_transform(T(0,0,B["FLOOR"]+P.STANDOFF+21.6/2)); ent.append(("controller_100x60",pcb))
+rp=L("rear_panel"); rp.apply_transform(T(0,B["Y"]/2-B["WALL"],9.0)); ent.append(("rear_panel",rp))
+pcb=BOX(extents=[100.0,60.0,21.6]); pcb.apply_transform(T(0,0,B["FLOOR"]+P.STANDOFF3+21.6/2)); ent.append(("controller_100x60",pcb))
 place=lambda m:(m.copy().apply_transform(T(0,-P.Y_RIB/2,ARM)) or m)
 def pl(m):
     q=m.copy(); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); return q

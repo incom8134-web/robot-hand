@@ -18,3 +18,6 @@ Superseded 2026-12-01 - also delete:
 
   print/3_base/22_pcb_tray.stl        (no SMPS, so no tray; the board sits on the pan floor)
   scripts/dona_univ_robot_hand_2026-11-30_Sanjev_C_build_base2.py
+
+Superseded 2026-12-01 (second pass) - nothing new to delete. The base STLs, images, reports
+and scripts were overwritten in place with the 132 x 92 x 41 base and the corrected hand cover.

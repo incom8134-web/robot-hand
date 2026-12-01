@@ -28,18 +28,25 @@ def digit(fn,bx,by,bz,ang,mesh=None):
         start+=max(hs)+1.2
     return out
 def placed_cover(body,bx,by,bz,ang):
+    """finger cover on the BACK of the finger (-Z), same face as the hand cover"""
     r=body.copy(); bb=r.bounds; c=(bb[0]+bb[1])/2.0
     r.apply_translation([-c[0],-c[1],-bb[0,2]])
     if (bb[1,0]-bb[0,0])>(bb[1,1]-bb[0,1]): r.apply_transform(Rz(90.0))
-    r.apply_transform(Rz(ang)); r.apply_translation([bx,by,bz]); return r
+    r.apply_transform(Ry(180.0))                       # outer face to -Z
+    r.apply_transform(Rz(ang)); r.apply_translation([bx,by,20.0-bz]); return r
+# Registration measured 2026-12-01 from the screw holes, not from Prototype B:
+#   topsurface6 flipped about X lands on WristlargeV4's three pilot holes with 0.10 mm residual.
+#   The two WristsmallV4 bodies, unrotated, then sit under the cover's two segments with 0.5 mm3 overlap.
+COVER_SHIFT=(0.41,8.33)
+SMALL_HOLES=((15.95,5.76),(-4.36,-10.30))          # pilot hole in each WristsmallV4 body, as printed
+SEG_HOLES=((35.51,-4.66),(15.72,-20.78))           # where the cover's segment holes land
 def build_right(palm_path=PALM):
-    parts=[load("WristlargeV4"),
-           load("WristsmallV4").apply_transform(T(0,0,-17.8)) or load("WristsmallV4"),
-           ]
     parts=[load("WristlargeV4")]
-    w=load("WristsmallV4"); w.apply_transform(T(0,0,-17.8)); parts.append(w)
-    p=trimesh.load(palm_path,force="mesh"); p.apply_transform(T(0,0,18.6)); parts.append(p)
-    # mirror of B's left-hand layout
+    for b,h,sg in zip(load("WristsmallV4").split(only_watertight=False),SMALL_HOLES,SEG_HOLES):
+        q=b.copy(); q.apply_translation([sg[0]-h[0],sg[1]-h[1],-b.bounds[0,2]]); parts.append(q)
+    p=trimesh.load(palm_path,force="mesh")
+    p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0]))   # dome to the back of the hand
+    p.apply_translation([COVER_SHIFT[0],COVER_SHIFT[1],-p.bounds[1,2]]); parts.append(p)
     parts+=digit("Auriculaire3",  29.0,-56.0,10.0,  3.0)
     parts+=digit("ringfinger3",   10.0,-58.0,10.0,  1.0)
     parts+=digit("Majeure3",     -10.0,-59.0,10.0, -1.0)
@@ -52,12 +59,6 @@ def build_right(palm_path=PALM):
         parts.append(placed_cover(covers[i],x,y,z,a))
     return parts
 if __name__=="__main__":
-    parts=build_right()
-    hand=trimesh.util.concatenate(parts); hand.remove_unreferenced_vertices()
-    ref=trimesh.load(BREF,force="mesh")
-    mir=ref.copy(); M=np.eye(4); M[0,0]=-1; mir.apply_transform(M); mir.invert()
-    print("C right hand bounds ", np.round(hand.bounds,1).tolist())
-    print("B left mirrored     ", np.round(mir.bounds,1).tolist())
-    d=np.abs(hand.bounds-mir.bounds)
-    print("bounds delta        ", np.round(d,2).tolist(), " max", round(d.max(),2),"mm")
+    parts=build_right("/root/work/v2/out/palm_top_clean.stl")
+    hand=trimesh.util.concatenate(parts); print("C right hand bounds",np.round(hand.bounds,1).tolist())
     hand.export("/root/work/v2/out/ref_classic_hand_placed_C.stl")

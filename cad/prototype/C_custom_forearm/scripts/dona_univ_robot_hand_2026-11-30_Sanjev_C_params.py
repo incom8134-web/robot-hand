@@ -31,3 +31,9 @@ BALLAST = dict(X=130.0, Y=78.0, Z=6.0)     # recess in the underside for a steel
 STANDOFF = 6.0                              # PCB sits this high off the floor
 DCJACK_D = 8.0                              # panel-mount barrel jack - SET TO YOUR PART
 VENT2_D  = 4.0
+
+# --- v3 base: smaller footprint + height (user request 2026-12-01) ---
+BASE3 = dict(X=132.0, Y=92.0, H=35.0, WALL=3.0, FLOOR=8.0, CORNER=10.0, EDGE=3.0, LID=4.0, PAD=2.0)
+BALLAST3 = dict(X=100.0, Y=62.0, Z=5.0)   # recess in the underside, ~245 g of steel
+STANDOFF3 = 4.0
+BOLTDOWN = 5.5                            # thru-holes so the base can be screwed to the bench
