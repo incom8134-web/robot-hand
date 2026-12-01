@@ -1,3 +1,5 @@
+> **Engineering notes for the current design.** Moved here from `cad/prototype/C_custom_forearm/README.md` when the repository was reorganised on 2026-12-01. Part files are in `cad/stl/`, pictures in `assets/`, scripts and reports in `cad/scripts/` and `cad/reports/`. Entries are in the order the work was done, so later sections correct earlier ones.
+
 # Prototype C — custom forearm, five STS3215 inline, rectangular base
 
 Five Feetech **ST-3215-C018** servos lie across a purpose-built forearm on one ladder-frame
@@ -112,7 +114,7 @@ Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 466 cm³
 
 The hand used to rest on the forearm with nothing holding it, and the top of the two shells
 ended in a pointed neck. Both are fixed by one new part,
-**`print/2_forearm/16_wrist_cuff.stl`** (41.6 cm³, 69 × 50 × 54 mm):
+**`cad/stl/16_wrist_cuff.stl`** (41.6 cm³, 69 × 50 × 54 mm):
 
 - The two shells are now **cut square 30 mm lower** (the pointed neck is gone). The cuff
   starts on exactly the shell outline, flush, and narrows in one smooth curve to the hand.
@@ -132,7 +134,7 @@ ended in a pointed neck. Both are fixed by one new part,
 **Changed parts — reprint if already printed:** `10_servo_plate` (two extra Ø2.5 pilot holes
 in the top deck, nothing else), `12_` and `13_forearm_shell` (30 mm shorter).
 
-Checked (`reports/..._C_report_wrist.json`): cuff against shells, plate, clamp, servos,
+Checked (`cad/reports/..._C_report_wrist.json`): cuff against shells, plate, clamp, servos,
 drums, wrist, hand cover and the whole hand, all 0.0 mm³.
 **Weak point, not tested:** the cuff is held to the forearm by two M3 screws in 6.5 mm of
 PLA plus the spigot. Fine for moving fingers; do not lift the arm by the hand. If it works
@@ -159,8 +161,8 @@ rests on what is shown). What the InMoov does, and what this arm now does the sa
 | Ten lines pass through ten holes at the wrist | ten holes in the plate deck, ten in the wrist cuff |
 | Flex line runs on the palm side of the finger, extend line on the back | flex lanes lead to the palm-side row in the cuff, extend lanes to the back row |
 
-Details (`scripts/..._C_tendons.py`, `..._C_check_tendons.py`, `reports/..._C_report_tendons.json`,
-`images/..._C_img_23_tendon_system.png`):
+Details (`cad/scripts/..._C_tendons.py`, `..._C_check_tendons.py`, `cad/reports/..._C_report_tendons.json`,
+`assets/Tendon_System.png`):
 
 - Servo order from the elbow: **thumb, index, middle, ring, pinky**. The servo nearest the
   wrist uses the lane nearest the drums, so a line never crosses a lane already in use.
@@ -185,16 +187,16 @@ Details (`scripts/..._C_tendons.py`, `..._C_check_tendons.py`, `reports/..._C_re
 
 ## STEP assembly and the printed bolts — 2026-12-01
 
-- **`assembly/asm_P3_full_arm.step.zip`** — unzip (113 MB) and open in Fusion 360. 70 named,
+- **`cad/step/HAEBOT_Hand_Full_Arm.step.zip`** — unzip (113 MB) and open in Fusion 360. 70 named,
   coloured solids in their assembled positions. They are faceted copies of the STLs for
   looking and measuring; print from the STLs, not from this file.
 - **InMoov printed bolts** (from `Bolt_entretoise7`, unmodified) are now in the assembly and
   the print list:
-  - `print/1_hand/02_bolt_53mm_print_2.stl` — print two: one is the **thumb** hinge
+  - `cad/stl/02_bolt_53mm_print_2.stl` — print two: one is the **thumb** hinge
     (43.5 mm through the wrist fork), one is the **wrist** bolt through prongs and cuff cheeks
     (46.4 mm; the shaft is 47 mm, so it ends flush with nothing to retain it — glue it, or
     use a metal M8 × 60 bolt and nut there instead, which is stronger).
-  - `print/1_hand/03_bolt_80mm_print_1.stl` — the **ring/pinky** hinge, 67.2 mm through
+  - `cad/stl/03_bolt_80mm_print_1.stl` — the **ring/pinky** hinge, 67.2 mm through
     both small wrist pieces and the wrist arm.
   All holes are Ø8.2–8.4 against a Ø8.0 bolt. Model overlap 27–72 mm³ per bolt is the head
   seating on unchamfered faces, not the shaft.
@@ -205,7 +207,7 @@ Details (`scripts/..._C_tendons.py`, `..._C_check_tendons.py`, `reports/..._C_re
 
 Until now the thumb, fingers and finger covers in the assembly were stacked at rough positions
 copied from Prototype B. They floated off their hinges and the covers sat beside the fingers.
-That is replaced. `scripts/..._C_build_hand_real.py` places every piece from measured holes:
+That is replaced. `cad/scripts/..._C_build_hand_real.py` places every piece from measured holes:
 
 - **Hand cover** — `topsurface6` on the back of the hand, on `WristlargeV4`'s three screw
   holes (0.10 mm residual). Ring and pinky wrist pieces under its two segments, on the Ø8
@@ -228,7 +230,7 @@ Checked: fingers, thumb, wrist, hand cover and forearm against each other, all 0
 (joint clearances up to 0.6 mm³, thumb tongue joint 2.8 mm³).
 Whole thumb swept on its bolt: clear from 0° to 45° toward the palm, 15 mm³ at 60°,
 51 mm³ at 75°, hard stop by 90°; the hand cover stops it going backward.
-See `images/..._C_img_12_hand_on_real_hinges.png` and `reports/..._C_report_thumb.json`.
+See `assets/Hand_Overview.png` and `cad/reports/..._C_report_thumb.json`.
 
 **Inferred, not measured:** how far along the thumb its cover sits (nothing on the parts
 fixes it); rotation of the fingertip domes about their own axis. **Not checked:** tendon paths
