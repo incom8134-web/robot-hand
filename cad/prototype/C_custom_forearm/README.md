@@ -5,7 +5,7 @@ servo plate, under a two-half cosmetic shell, on a small rounded base holding on
 100 × 60 controller. Power is an external DC adapter — there is no mains supply inside. The classic InMoov 18939 right hand sits on top with
 the InMoov engraving removed. No branding on the hand — the Jinie icon is on the base lid only.
 
-Overall 172 × 92 × 426 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
+Overall 186 × 92 × 446 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
 
 ---
 
@@ -108,45 +108,35 @@ Boolean interference, all against each other:
 
 Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 435 cm³ solid.
 
-## Hand placement — corrected 2026-12-01
+## Hand — rebuilt on its real hinges, 2026-12-01
 
-**The hand cover was on the wrong face.** Earlier revisions copied Prototype B's
-`build_fingers_ref.py`, which puts `topsurface` on the palm side with its two small segments
-at the wrist end. That was wrong in B and was carried into C. It is now placed from the
-parts' own screw holes:
+Until now the thumb, fingers and finger covers in the assembly were stacked at rough positions
+copied from Prototype B. They floated off their hinges and the covers sat beside the fingers.
+That is replaced. `scripts/..._C_build_hand_real.py` places every piece from measured holes:
 
-- `topsurface6` flipped about X lands on the three pilot holes in `WristlargeV4` with a
-  maximum residual of **0.10 mm** (shift X +0.41, Y +8.33). No other orientation matches.
-- With the cover there, its two segments sit over the ring and pinky side. The two
-  `WristsmallV4` bodies, unrotated, drop under the segment screw holes with 0.5 mm³ overlap
-  against `WristlargeV4`. Before this they were drawn as a slab under the wrist.
-- Cover against wrist, small pieces and forearm: 0.000 mm³.
+- **Hand cover** — `topsurface6` on the back of the hand, on `WristlargeV4`'s three screw
+  holes (0.10 mm residual). Ring and pinky wrist pieces under its two segments, on the Ø8
+  diagonal bore.
+- **Fingers** — each is six pieces glued bed face to bed face in pairs: fork 5 + fork 4,
+  tongue 3 + fork 2, tongue 1 + tip 0. Knuckle forks sit on the lugs (index and middle on
+  `WristlargeV4`, ring and pinky on the two `WristsmallV4` pieces). Each joint's opening side
+  was found by sweeping it: 0 mm³ toward the palm, blocked toward the back.
+- **Finger covers** — on the back of the first phalanx, matched by length
+  (38.7 middle, 36.7 index, 35.1 ring, 33.4 pinky).
+- **Thumb** — base on the Ø8 bolt in the wrist's 33 mm fork; tongue piece glued onto the
+  base's side wall, the two matching windows centred; then fork 0 + fork 1, tongue 5 + tip 4.
+  It points out sideways and forward and curls toward the palm.
 
-See `images/..._C_img_11_palm_cover_orientation.png`. `01_palm_top_clean.stl` itself is
-unchanged; only its placement in the assembly and reference STL moved.
+Checked: fingers, thumb, wrist, hand cover and forearm against each other, all 0.0 mm³
+(joint clearances up to 0.6 mm³, thumb tongue joint 2.8 mm³).
+Whole thumb swept on its bolt: clear from 0° to 45° toward the palm, 15 mm³ at 60°,
+51 mm³ at 75°, hard stop by 90°; the hand cover stops it going backward.
+See `images/..._C_img_12_hand_on_real_hinges.png` and `reports/..._C_report_thumb.json`.
 
-**Inferred, not measured:** the five finger covers were moved to the same face as the hand
-cover, and finger curl direction is still as Prototype B drew it. Check both against the
-printed parts. Prototype B's reference STL should not be used for orientation.
-
-## Thumb check — 2026-12-01
-
-Measured from the STLs (`scripts/..._C_check_thumb.py`, `reports/..._C_report_thumb.json`):
-
-- `WristlargeV4` has a Ø8.2 bore at X −32, Z 9.5 running nearly along the hand (85° from X),
-  two lugs with a 33 mm gap. The thumb base (`thumb5`, largest body) has a matching
-  Ø8.3 × 28 mm bore and is 30 mm long, so it drops into that fork on an 8 mm bolt.
-- Swept on that axis: straight out sideways is clear (0 mm³). Toward the back of the hand it
-  meets the hand cover within 15° — the cover is its back stop. Toward the palm it overlaps
-  the wrist by 29 mm³ at 30°, 114 mm³ at 60°, 177 mm³ at 75° and 451 mm³ at 90°: light
-  rubbing that sanding or print tolerance will decide, and a hard stop near 90°.
-
-So the base joint works, with roughly 60–75° of travel toward the palm.
-
-**Not checked:** the two outer thumb joints, and the tendon path from the forearm to the
-thumb (no tendon guides are modelled anywhere yet). **The thumb in the assembly files is
-still drawn at Prototype B's schematic position, not on this hinge** — as are the fingers.
-The digits in `asm_P3_full_arm` show where parts go, not how they are pinned.
+**Inferred, not measured:** which end of each finger cover faces the knuckle (chosen by
+deepest seating); rotation of the fingertip domes about their own axis. **Not placed:** the
+thumb cover (`coverfinger1`, largest body). **Not checked:** tendon paths.
+An earlier thumb note had the base the wrong way round on the bolt; this section replaces it.
 
 ## Palm
 
