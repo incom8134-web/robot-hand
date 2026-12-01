@@ -1,0 +1,122 @@
+{
+ "shell_rim_z": 196.0,
+ "prong_gap_x": [
+  -11.82,
+  20.88
+ ],
+ "prong_y": [
+  17.1,
+  35.96
+ ],
+ "bolt": {
+  "dia": 8.4,
+  "y": 27.17,
+  "z": 208.86,
+  "length_needed_mm": 56.0
+ },
+ "hand_shift_from_previous": {
+  "y": 17.1,
+  "z_raise": 4.0
+ },
+ "screws": [
+  {
+   "side": -1,
+   "y": 20.5,
+   "z": 190.5,
+   "shell_wall_mm": 12.5,
+   "wall_under_head_mm": 4.0,
+   "thread_in_plug_mm": 12.0
+  },
+  {
+   "side": -1,
+   "y": 32.5,
+   "z": 190.5,
+   "shell_wall_mm": 7.6,
+   "wall_under_head_mm": 4.0,
+   "thread_in_plug_mm": 12.0
+  },
+  {
+   "side": 1,
+   "y": 20.5,
+   "z": 190.5,
+   "shell_wall_mm": 10.0,
+   "wall_under_head_mm": 4.0,
+   "thread_in_plug_mm": 12.0
+  },
+  {
+   "side": 1,
+   "y": 32.5,
+   "z": 190.5,
+   "shell_wall_mm": 11.4,
+   "wall_under_head_mm": 4.0,
+   "thread_in_plug_mm": 12.0
+  }
+ ],
+ "interference_mm3": {
+  "block_vs_shells": 0.0,
+  "block_vs_plate": 0.0,
+  "block_vs_wrist": 0.0,
+  "block_vs_hand_cover": 0.0,
+  "block_vs_all_hand": 0.0,
+  "hand_vs_shells": 0.0
+ },
+ "volume_cm3": 12.39,
+ "extents": [
+  61.1,
+  31.1,
+  38.5
+ ],
+ "checks": {
+  "rock": [
+   {
+    "deg": -6,
+    "overlap_mm3": 36.2
+   },
+   {
+    "deg": -4,
+    "overlap_mm3": 13.5
+   },
+   {
+    "deg": -2,
+    "overlap_mm3": 0.1
+   },
+   {
+    "deg": -1,
+    "overlap_mm3": 0.0
+   },
+   {
+    "deg": 1,
+    "overlap_mm3": 0.0
+   },
+   {
+    "deg": 2,
+    "overlap_mm3": 0.2
+   },
+   {
+    "deg": 4,
+    "overlap_mm3": 11.2
+   },
+   {
+    "deg": 6,
+    "overlap_mm3": 35.5
+   }
+  ],
+  "pull": [
+   {
+    "up_mm": 1,
+    "overlap_with_shells_mm3": 270
+   },
+   {
+    "up_mm": 3,
+    "overlap_with_shells_mm3": 1246
+   },
+   {
+    "up_mm": 6,
+    "overlap_with_shells_mm3": 1276
+   }
+  ],
+  "m8_bolt_vs_block_mm3": 0.0,
+  "m8_bolt_vs_prongs_mm3": 30.37,
+  "hand_pushed_down_1mm_mm3": 186.0
+ }
+}

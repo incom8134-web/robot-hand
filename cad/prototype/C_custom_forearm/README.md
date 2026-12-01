@@ -5,7 +5,7 @@ servo plate, under a two-half cosmetic shell, on a small rounded base holding on
 100 × 60 controller. Power is an external DC adapter — there is no mains supply inside. The classic InMoov 18939 right hand sits on top with
 the InMoov engraving removed. No branding on the hand — the Jinie icon is on the base lid only.
 
-Overall 186 × 92 × 446 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
+Overall 186 × 92 × 450 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
 
 ---
 
@@ -106,7 +106,35 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 435 cm³ solid.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 447 cm³ solid.
+
+## Wrist joint — added 2026-12-01
+
+Before this the hand only rested on top of the forearm; nothing held it. New part
+**`print/2_forearm/16_wrist_block.stl`** (12.4 cm³) joins them:
+
+- **Plug** fills the opening at the top of the two forearm shells. It is wider at the bottom
+  than the opening, so once the shell halves are closed around it, it cannot pull out
+  (1 mm of lift already collides with the shells). Four M3 × 16 screws, two per shell half,
+  go through new counterbored holes in `12_`/`13_forearm_shell` into pilot holes in the plug.
+  **The two shells have changed — reprint them if already printed, or drill the four holes.**
+- **Collar** sits on the shell rim; the hand's two wrist prongs stand on it.
+- **Two cheeks** go up inside the prongs. One **M8 bolt, about 60 mm, with a nut** passes
+  through prong, cheek, cheek, prong on the hand's own Ø8 wrist hole. The middle is left
+  open (19 mm wide) so the five tendons pass around the bolt into the hand.
+- **Lock:** the prong tips are round, so a bolt alone would let the hand nod. The cheek tops
+  are cut to bear on the wrist body between the prongs. Rocking the hand on the bolt in
+  the model collides from about ±2° either way (0.35 mm printed clearance); the M8 nut
+  clamps out the rest.
+
+To seat it, the hand moved 4 mm up and is now centred on the forearm top
+(it used to hang 13 mm off the back). Overall height 450 mm.
+
+Checked (`reports/..._C_report_wrist.json`): block against shells, plate, servos, wrist,
+hand cover and the whole hand, all 0.0 mm³; M8 bolt against the block 0.0 mm³.
+**Not checked:** strength. The joint is PLA carrying the whole hand; the bolt hole in the
+prongs is an exact Ø8.0, run an 8 mm drill through it. Print the block plug-down with
+support under the collar.
 
 ## Hand — rebuilt on its real hinges, 2026-12-01
 

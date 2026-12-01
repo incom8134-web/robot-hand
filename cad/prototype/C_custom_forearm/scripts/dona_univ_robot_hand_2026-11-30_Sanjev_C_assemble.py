@@ -1,3 +1,4 @@
+import pickle
 """Prototype C full-arm viewing assembly. Hand placement is Prototype B's
 build_fingers_ref logic mirrored for the right hand, cross-checked against
 B/reference/ref_classic_hand_placed.stl."""
@@ -33,11 +34,10 @@ for i,(a,b) in enumerate(pockets):
 # ---- hand: every joint on its measured hinge (hand_real.py) ----
 spec2=importlib.util.spec_from_file_location("hreal","/root/work/hand_real.py"); hreal=importlib.util.module_from_spec(spec2); spec2.loader.exec_module(hreal)
 named,hand_report=hreal.build(); hand_parts=[m for _,m in named]
-STAND=np.eye(4); STAND[:3,:3]=[[1,0,0],[0,0,1],[0,-1,0]]      # hand frame -> arm frame
-wrist=trimesh.util.concatenate([m.copy() for n,m in named if n.startswith("Wrist")]); wrist.apply_transform(STAND)
-dz=(ARM+196.0)-wrist.bounds[0,2]; dy=-P.Y_RIB/2
+WP=pickle.load(open('/root/work/v2/wrist_place.pkl','rb'))                # hand seated on the wrist block
 for n,p in named:
-    q=p.copy(); q.apply_transform(STAND); q.apply_transform(T(0,dy,dz)); ent.append(("hand_"+n,q))
+    q=p.copy(); q.apply_transform(WP["HAND"]); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); ent.append(("hand_"+n,q))
+ent.append(("wrist_block",place(trimesh.load(f"{OUT}/wrist_block.stl"))))
 sc=trimesh.Scene()
 for n,m in ent: sc.add_geometry(m,node_name=n,geom_name=n)
 sc.export(f"{OUT}/asm_P3_full_arm.glb")

@@ -41,3 +41,6 @@ BOLTDOWN = 5.5                            # thru-holes so the base can be screwe
 # --- v4 base: lowest box the 21.6 mm board envelope allows (user request 2026-12-01) ---
 BASE4 = dict(X=132.0, Y=92.0, H=29.0, WALL=3.0, FLOOR=3.0, CORNER=10.0, EDGE=3.0, LID=4.0, PAD=2.0)
 STANDOFF4 = 3.0                           # no ballast recess: the base MUST be bolted down
+
+# --- wrist block (2026-12-01): joins the hand's two wrist prongs to the forearm ---
+WRIST = dict(COLLAR=4.0, PLUG=11.0, FIT=0.4, CHEEK=6.0, TONGUE_H=15.5, BOLT_D=8.4, SCREW_Z=-5.5)
