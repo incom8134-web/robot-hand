@@ -64,20 +64,30 @@ def thumb(fixed,th=0.0):
     D1=D0@Tm(h1); out=[base,t2]
     for ms,D in ((p1,D0),(p2,D1)):
         for q in ms: q=q.copy(); q.apply_transform(D); out.append(q)
-    return out,dict(bolt_angle=th,joint_side=s,joint_sweep_0_20_40_60=tot,other_side_sweep=other,distal_dir=np.round(D0[:3,2],2).tolist(),flex_toward=np.round(-D0[:3,1],2).tolist())
-def seat_cover(cov,D0,L1,others):
-    """finger cover on the back (+Y of D) of the first phalanx; pick the orientation that seats deepest"""
-    c=cov.copy(); c.apply_translation(-c.bounds.mean(0)); best=None
+    return out,dict(D0=D0,L1=float(h1[2]),bolt_angle=th,joint_side=s,joint_sweep_0_20_40_60=tot,other_side_sweep=other,distal_dir=np.round(D0[:3,2],2).tolist(),flex_toward=np.round(-D0[:3,1],2).tolist())
+def round_end(c):
+    """+1 if the rounded (narrow) end of a cover is at its print +Y end, else -1"""
+    V=c.vertices; y0,y1=V[:,1].min(),V[:,1].max()
+    w=lambda lo,hi: np.ptp(V[(V[:,1]>=lo)&(V[:,1]<=hi)][:,0])
+    return 1 if w(y1-3.0,y1-1.0)<w(y0+1.0,y0+3.0) else -1
+def seat_cover(cov,D0,L1,others,zc=None):
+    """cover on the back (+Y of D) of the first phalanx, rounded end toward the fingertip, square end at the knuckle"""
+    c=cov.copy(); c.apply_translation(-c.bounds.mean(0)); en=0 if round_end(c)>0 else 180
+    zc=L1/2 if zc is None else zc; best=None
     for fl in (0,180):
-        for en in (0,180):
-            K=Rx(90)@Rz(en)@Ry(fl)             # cover length (print Y) -> D's Z, thickness -> D's Y
-            lo,hi=4.0,25.0
-            for _ in range(9):
-                mid=(lo+hi)/2; q=c.copy(); q.apply_transform(D0@Tm([0,mid,L1/2])@K)
-                if Int(q,others).volume>1.0: lo=mid
-                else: hi=mid
-            if best is None or hi<best[0]: best=(hi,fl,en)
-    hi,fl,en=best; q=c.copy(); q.apply_transform(D0@Tm([0,hi,L1/2])@Rx(90)@Rz(en)@Ry(fl)); return q,round(hi,2)
+        K=Rx(90)@Rz(en if fl==0 else -en)@Ry(fl)   # cover length (print Y) -> D's Z, thickness -> D's Y
+        t=c.copy(); t.apply_transform(K)
+        if (t.vertices[t.vertices[:,2]>t.bounds[1,2]-3][:,0].ptp() if hasattr(np.ndarray,"ptp") else np.ptp(t.vertices[t.vertices[:,2]>t.bounds[1,2]-3][:,0]))>np.ptp(t.vertices[t.vertices[:,2]<t.bounds[0,2]+3][:,0]): K=Rx(90)@Rz(en+180)@Ry(fl)
+        lo,hi=4.0,30.0
+        for _ in range(9):
+            mid=(lo+hi)/2; q=c.copy(); q.apply_transform(D0@Tm([0,mid,zc])@K)
+            if Int(q,others).volume>1.0: lo=mid
+            else: hi=mid
+        if best is None or hi<best[0]: best=(hi,K)
+    hi,K=best; q=c.copy(); q.apply_transform(D0@Tm([0,hi,zc])@K)
+    loc=np.linalg.inv(D0)@np.c_[q.vertices,np.ones(len(q.vertices))].T; z=loc[2]; x=loc[0]
+    assert np.ptp(x[z>z.max()-3])<np.ptp(x[z<z.min()+3]),"rounded end is not distal"
+    return q,round(hi,2)
 def build():
     base=hrc.build_right("/root/work/v2/out/palm_top_clean.stl")[:4]; wl,ws0,ws1,cover=base
     fixed=trimesh.util.concatenate([wl,ws0,ws1]); rep={}; parts=[("WristlargeV4",wl),("Wristsmall_pinky",ws0),("Wristsmall_ring",ws1),("hand_cover",cover)]
@@ -87,7 +97,10 @@ def build():
         ms,r=finger(fn,mesh,c0,ang,fixed); body=trimesh.util.concatenate(ms[:2])
         cq,dep=seat_cover(covs[ci],r["D0"],r["L1"],body); r["cover_offset"]=dep; r.pop("D0"); rep[nm]=r
         parts+= [(f"{nm}_{k}",q) for k,q in enumerate(ms)]+[(f"{nm}_cover",cq)]
-    tm,r=thumb(fixed); rep["thumb"]=r; parts+=[(f"thumb_{k}",q) for k,q in enumerate(tm)]
+    tm,r=thumb(fixed); D0t=r.pop("D0"); L1t=r.pop("L1")
+    clen=float(np.sort(covs[0].extents)[-1]); zc=L1t+1.0-clen/2                      # distal end level with the first phalanx, like the fingers
+    tq,dep=seat_cover(covs[0],D0t,L1t,trimesh.util.concatenate(tm[:4]+[cover,fixed]),zc=zc); r["cover_offset"]=dep; r["cover_len"]=round(clen,1); r["L1"]=round(L1t,1)
+    rep["thumb"]=r; parts+=[(f"thumb_{k}",q) for k,q in enumerate(tm)]+[("thumb_cover",tq)]
     return parts,rep
 if __name__=="__main__":
     parts,rep=build(); pickle.dump(parts,open('/root/work/hand_real.pkl','wb'))

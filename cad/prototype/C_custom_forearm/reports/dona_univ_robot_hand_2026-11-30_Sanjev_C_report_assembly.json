@@ -194,7 +194,7 @@
   92.0,
   450.2
  ],
- "total_print_cm3": 446.8,
+ "total_print_cm3": 468.0,
  "palm_cover": {
   "fix": "2026-12-01: cover was on the palm side with its segments at the wrist end; now flipped onto the back of the hand",
   "evidence": "topsurface6 flipped about X meets WristlargeV4's three pilot holes, max residual 0.10 mm; both WristsmallV4 bodies then seat under the cover segments with 0.5 mm3 overlap",
@@ -250,5 +250,6 @@
    "thumb_tongue_joint": 2.75
   },
   "knuckle_sweep": "free 0..90 deg toward the palm, blocked toward the back"
- }
+ },
+ "parts_in_assembly": 60
 }

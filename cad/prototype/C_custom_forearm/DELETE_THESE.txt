@@ -27,3 +27,6 @@ Superseded 2026-12-01 (wrist cuff):
   images/dona_univ_robot_hand_2026-11-30_Sanjev_C_img_13_wrist_block.png
   images/dona_univ_robot_hand_2026-11-30_Sanjev_C_img_11_palm_cover_orientation.png
   scripts/dona_univ_robot_hand_2026-11-30_Sanjev_C_check_thumb.py
+
+Superseded 2026-12-01 (pan is one body):
+  print/3_base/22_rear_panel.stl

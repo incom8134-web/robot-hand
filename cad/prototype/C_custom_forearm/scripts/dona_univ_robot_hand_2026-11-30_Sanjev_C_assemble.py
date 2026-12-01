@@ -16,7 +16,6 @@ def T(x=0,y=0,z=0):
 B=P.BASE4; PAD=B["H"]+B["LID"]+B["PAD"]; ARM=PAD-1.8-(-P.FLANGE_T)
 ent=[("base_pan",L("base_pan"))]
 lid=L("base_lid"); lid.apply_transform(T(0,0,B["H"])); ent.append(("base_lid",lid))
-rp=L("rear_panel"); rp.apply_transform(T(0,B["Y"]/2-B["WALL"],5.0)); ent.append(("rear_panel",rp))
 pcb=BOX(extents=[100.0,60.0,21.6]); pcb.apply_transform(T(0,0,B["FLOOR"]+P.STANDOFF4+21.6/2)); ent.append(("controller_100x60",pcb))
 place=lambda m:(m.copy().apply_transform(T(0,-P.Y_RIB/2,ARM)) or m)
 def pl(m):
@@ -38,6 +37,8 @@ WP=pickle.load(open('/root/work/v2/wrist_place.pkl','rb'))                # hand
 for n,p in named:
     q=p.copy(); q.apply_transform(WP["HAND"]); q.apply_transform(T(0,-P.Y_RIB/2,ARM)); ent.append(("hand_"+n,q))
 ent.append(("wrist_cuff",place(trimesh.load(f"{OUT}/wrist_cuff.stl"))))
+spec3=importlib.util.spec_from_file_location("pb","/root/work/v2/place_bolts.py"); pb=importlib.util.module_from_spec(spec3); spec3.loader.exec_module(pb)
+for n,m in pb.build(): ent.append((n,place(m)))
 sc=trimesh.Scene()
 for n,m in ent: sc.add_geometry(m,node_name=n,geom_name=n)
 sc.export(f"{OUT}/asm_P3_full_arm.glb")

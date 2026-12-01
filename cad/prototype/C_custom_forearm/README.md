@@ -70,10 +70,10 @@ board is left to cut. 21.6 mm is the controller envelope taken from Prototype B'
 measured board: every millimetre the real board's tallest part is under that comes straight
 off `H` in `BASE4` (params). Footprint is likewise set by the 100 × 60 board.
 
-- `20_base_pan` — four M3 standoffs, four lid posts, Ø4 side vents, rear panel opening, and
-  **two Ø5.5 bolt-down holes** at X ±58.
-- `22_rear_panel` — Ø8.0 DC jack hole and a 14 × 11 USB/cable slot. Redrill for the parts
-  you actually buy.
+- `20_base_pan` — **one solid body** (the separate rear panel is gone). Four M3 standoffs,
+  four lid posts, Ø4 side vents, two Ø5.5 bolt-down holes at X ±58, and in the rear wall a
+  Ø8.0 DC jack hole and a 14 × 11 USB/cable slot. **Check both against the jack and connector
+  you actually buy before printing** — they can no longer be changed by reprinting a small panel.
 - `21_base_lid` — arm mount pad (four M4 at X ±19, Y ±16, unchanged), Ø18 cable
   pass-through, Jinie icon 16 mm wide. The M4 nuts sit under the lid, above the board: keep
   tall components away from X ±19, Y ±16.
@@ -89,7 +89,7 @@ the bench or to a larger plate through the two M5 holes.
 
 Size the adapter from the servo stall current: five STS3215 at 12 V, 5 A is realistic for
 finger loads and 10 A is comfortable. A 5.5 × 2.1 mm barrel jack is only good for about 5 A,
-so above that the jack becomes the weak point — fit a larger connector in the rear panel.
+so above that the jack becomes the weak point — fit a larger connector in the rear wall.
 With DC in and USB for data there are two ground paths; tie them at one point.
 
 ## Verification (digital only, nothing printed)
@@ -106,7 +106,7 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 459 cm³ solid.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 468 cm³ solid.
 
 ## Wrist — smooth cuff, 2026-12-01
 
@@ -145,6 +145,24 @@ that bed (measured earlier). The clamp-pocket plate does the same job for this s
 InMoov gear wrist in the video is its rotating-wrist kit, whose files are not in this
 project; `robcap3V2` (the plain InMoov wrist cap) fits the InMoov shells, not this forearm.
 
+## STEP assembly and the printed bolts — 2026-12-01
+
+- **`assembly/asm_P3_full_arm.step.zip`** — unzip (113 MB) and open in Fusion 360. 60 named,
+  coloured solids in their assembled positions. They are faceted copies of the STLs for
+  looking and measuring; print from the STLs, not from this file.
+- **InMoov printed bolts** (from `Bolt_entretoise7`, unmodified) are now in the assembly and
+  the print list:
+  - `print/1_hand/02_bolt_53mm_print_2.stl` — print two: one is the **thumb** hinge
+    (43.5 mm through the wrist fork), one is the **wrist** bolt through prongs and cuff cheeks
+    (46.4 mm; the shaft is 47 mm, so it ends flush with nothing to retain it — glue it, or
+    use a metal M8 × 60 bolt and nut there instead, which is stronger).
+  - `print/1_hand/03_bolt_80mm_print_1.stl` — the **ring/pinky** hinge, 67.2 mm through
+    both small wrist pieces and the wrist arm.
+  All holes are Ø8.2–8.4 against a Ø8.0 bolt. Model overlap 27–72 mm³ per bolt is the head
+  seating on unchamfered faces, not the shaft.
+  **Not placed:** InMoov's 68 mm bolt, the two snap-on spacers (20 and 25.5 mm) and the clip.
+  The 68 mm bolt and spacers belong to InMoov's own wrist cap, which this forearm replaces.
+
 ## Hand — rebuilt on its real hinges, 2026-12-01
 
 Until now the thumb, fingers and finger covers in the assembly were stacked at rough positions
@@ -159,7 +177,11 @@ That is replaced. `scripts/..._C_build_hand_real.py` places every piece from mea
   `WristlargeV4`, ring and pinky on the two `WristsmallV4` pieces). Each joint's opening side
   was found by sweeping it: 0 mm³ toward the palm, blocked toward the back.
 - **Finger covers** — on the back of the first phalanx, matched by length
-  (38.7 middle, 36.7 index, 35.1 ring, 33.4 pinky).
+  (38.7 middle, 36.7 index, 35.1 ring, 33.4 pinky), **rounded end toward the fingertip,
+  square end at the knuckle** (three were the wrong way round before; fixed and asserted
+  in the script).
+- **Thumb cover** — the large body of `coverfinger1`, on the back of the thumb's first
+  phalanx, rounded end toward the tip, its far end level with the end of that phalanx.
 - **Thumb** — base on the Ø8 bolt in the wrist's 33 mm fork; tongue piece glued onto the
   base's side wall, the two matching windows centred; then fork 0 + fork 1, tongue 5 + tip 4.
   It points out sideways and forward and curls toward the palm.
@@ -170,9 +192,9 @@ Whole thumb swept on its bolt: clear from 0° to 45° toward the palm, 15 mm³ a
 51 mm³ at 75°, hard stop by 90°; the hand cover stops it going backward.
 See `images/..._C_img_12_hand_on_real_hinges.png` and `reports/..._C_report_thumb.json`.
 
-**Inferred, not measured:** which end of each finger cover faces the knuckle (chosen by
-deepest seating); rotation of the fingertip domes about their own axis. **Not placed:** the
-thumb cover (`coverfinger1`, largest body). **Not checked:** tendon paths.
+**Inferred, not measured:** how far along the thumb its cover sits (nothing on the parts
+fixes it); rotation of the fingertip domes about their own axis. **Not checked:** tendon paths
+inside the hand.
 An earlier thumb note had the base the wrong way round on the bolt; this section replaces it.
 
 ## Palm

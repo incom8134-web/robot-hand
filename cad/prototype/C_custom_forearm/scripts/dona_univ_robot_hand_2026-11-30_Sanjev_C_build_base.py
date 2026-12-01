@@ -42,20 +42,15 @@ pan=U([pan]
       +[cylZ(5.0,0,B["FLOOR"]+7,x,y) for x,y in MNT]               # lid screw posts
       +[cylZ(3.4,B["FLOOR"],B["FLOOR"]+SO,x,y) for x,y in PCB["HOLES"]]   # PCB standoffs
       +[cylZ(6.0,B["FLOOR"],B["FLOOR"]+3.0,x,y) for x,y in BD])    # bolt-down bosses
-# panel screw bosses, inside the rear wall
-pan=U([pan]+[blk(s*(PANEL["W"]/2+1),s*(PANEL["W"]/2+7),B["Y"]/2-B["WALL"]-4,B["Y"]/2-B["WALL"],
-                 PANEL["Z"],PANEL["Z"]+PANEL["H"]) for s in (-1,1)])
-
 cuts =[cylZ(1.7,B["FLOOR"]-1.5,B["FLOOR"]+9,x,y) for x,y in MNT]     # M3 pilot, lid screws
 cuts+=[cylZ(1.2,B["FLOOR"]-1,B["FLOOR"]+SO+1,x,y) for x,y in PCB["HOLES"]]  # M3 pilot, PCB
 cuts+=[cylZ(P.BOLTDOWN/2,-1,B["FLOOR"]+4,x,y) for x,y in BD]       # M5 thru, bolt-down
 cuts+=[cylZ(5.0,B["FLOOR"]+1.0,B["FLOOR"]+4,x,y) for x,y in BD]    # counterbore for the head
-# rear service panel opening
-cuts.append(blk(-PANEL["W"]/2,PANEL["W"]/2,B["Y"]/2-6,B["Y"]/2+6,PANEL["Z"],PANEL["Z"]+PANEL["H"]))
-for s in (-1,1):                                                   # horizontal panel screw holes
-    c=trimesh.creation.cylinder(radius=1.2,height=14,sections=24)
-    c.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0]))
-    c.apply_translation([s*(PANEL["W"]/2+4),B["Y"]/2-B["WALL"]-2,PANEL["Z"]+PANEL["H"]/2]); cuts.append(c)
+# DC jack and USB/cable slot straight through the rear wall - the pan is one solid body
+ZP=PANEL["Z"]+PANEL["H"]/2
+j=trimesh.creation.cylinder(radius=P.DCJACK_D/2,height=14,sections=48)
+j.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0])); j.apply_translation([-13.0,B["Y"]/2-B["WALL"]/2,ZP]); cuts.append(j)
+cuts.append(blk(3.0,17.0,B["Y"]/2-B["WALL"]-2,B["Y"]/2+2,ZP-5.5,ZP+5.5))
 # side ventilation, two staggered rows
 for s in (-1,1):
     for row,z in enumerate((11.0,19.0)):
@@ -65,22 +60,7 @@ for s in (-1,1):
             c=trimesh.creation.cylinder(radius=P.VENT2_D/2,height=20,sections=20)
             c.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[0,1,0]))
             c.apply_translation([s*B["X"]/2,y,z]); cuts.append(c)
-pan=fix(Dif(pan,cuts)); report("base_pan (v4)",pan); pan.export(f"{OUT}/base_pan.stl")
-
-# ---------------- rear service panel ----------------
-sp=blk(-PANEL["W"]/2+0.3,PANEL["W"]/2-0.3,0,B["WALL"],0.3,PANEL["H"]-0.3)
-sp=U([sp]+[blk(s*(PANEL["W"]/2-0.3),s*(PANEL["W"]/2+7),0,B["WALL"],PANEL["H"]/2-5,PANEL["H"]/2+5)
-           for s in (-1,1)])
-scuts=[]
-for s in (-1,1):
-    c=trimesh.creation.cylinder(radius=1.7,height=14,sections=24)
-    c.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0]))
-    c.apply_translation([s*(PANEL["W"]/2+4),B["WALL"]/2,PANEL["H"]/2]); scuts.append(c)
-j=trimesh.creation.cylinder(radius=P.DCJACK_D/2,height=14,sections=40)
-j.apply_transform(trimesh.transformations.rotation_matrix(np.pi/2,[1,0,0]))
-j.apply_translation([-13.0,B["WALL"]/2,PANEL["H"]/2]); scuts.append(j)
-scuts.append(blk(3.0,17.0,-1,B["WALL"]+1,PANEL["H"]/2-5.5,PANEL["H"]/2+5.5))   # USB / cable slot
-panel=fix(Dif(sp,scuts)); report("rear_panel (v4)",panel); panel.export(f"{OUT}/rear_panel.stl")
+pan=fix(Dif(pan,cuts)); report("base_pan (v5)",pan); pan.export(f"{OUT}/base_pan.stl")
 
 # ---------------- lid ----------------
 lid=U([ext(rr(B["X"],B["Y"],B["CORNER"]),B["LID"]), ext(rr(62,56,8),B["PAD"],B["LID"])])
@@ -94,10 +74,10 @@ lb=logo.bounds; W=16.0; s=W/(lb[2]-lb[0])
 logo=affinity.scale(logo,s,s,origin=(0,0)); logo=affinity.translate(logo,-logo.centroid.x,-logo.centroid.y)
 LOGO_AT=(-B["X"]/2+22.0,0.0); logo=affinity.translate(logo,*LOGO_AT)
 lcuts.append(ext(logo,1.0,B["LID"]+B["PAD"]-0.6))
-lid=fix(Dif(lid,lcuts)); report("base_lid (v4)",lid); lid.export(f"{OUT}/base_lid.stl")
+lid=fix(Dif(lid,lcuts)); report("base_lid (v5)",lid); lid.export(f"{OUT}/base_lid.stl")
 
 TOT=B["H"]+B["LID"]+B["PAD"]
-json.dump(dict(base=B,ballast=BAL,standoff=SO,pcb=PCB,panel=PANEL,boltdown=dict(dia=P.BOLTDOWN,at=BD),
+json.dump(dict(base=B,ballast=BAL,standoff=SO,pcb=PCB,rear_wall=dict(dc_jack_x=-13.0,slot_x=[3.0,17.0],z=ZP),boltdown=dict(dia=P.BOLTDOWN,at=BD),
                dc_jack_dia=P.DCJACK_D,vent_dia=P.VENT2_D,logo_width=W,logo_at=LOGO_AT,
                mount=COL,lid_screws=MNT,overall=[B["X"],B["Y"],TOT],
                note="v3: footprint and height reduced; bolt-down holes added to recover the lost stability margin"),
