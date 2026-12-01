@@ -30,14 +30,14 @@ for i,(a,b) in enumerate(pockets):
     ent.append((f"STS3215_{i}",pl(s)))
     d=dr.copy(); d.apply_transform(R(-np.pi/2,[1,0,0])); d.apply_translation([12.6,P.Y_TOP,(a+b)/2])
     ent.append((f"drum_{i}",pl(d)))
-# ---- hand: B's placement, mirrored, clean palm ----
-hand_parts=hrc.build_right(palm_path=f"{OUT}/palm_top_clean.stl")
+# ---- hand: every joint on its measured hinge (hand_real.py) ----
+spec2=importlib.util.spec_from_file_location("hreal","/root/work/hand_real.py"); hreal=importlib.util.module_from_spec(spec2); spec2.loader.exec_module(hreal)
+named,hand_report=hreal.build(); hand_parts=[m for _,m in named]
 STAND=np.eye(4); STAND[:3,:3]=[[1,0,0],[0,0,1],[0,-1,0]]      # hand frame -> arm frame
-grp=trimesh.util.concatenate([p.copy() for p in hand_parts]); grp.apply_transform(STAND)
-dz=(ARM+196.0)-grp.bounds[0,2]
-dy=-P.Y_RIB/2
-for i,p in enumerate(hand_parts):
-    q=p.copy(); q.apply_transform(STAND); q.apply_transform(T(0,dy,dz)); ent.append((f"hand_{i:02d}",q))
+wrist=trimesh.util.concatenate([m.copy() for n,m in named if n.startswith("Wrist")]); wrist.apply_transform(STAND)
+dz=(ARM+196.0)-wrist.bounds[0,2]; dy=-P.Y_RIB/2
+for n,p in named:
+    q=p.copy(); q.apply_transform(STAND); q.apply_transform(T(0,dy,dz)); ent.append(("hand_"+n,q))
 sc=trimesh.Scene()
 for n,m in ent: sc.add_geometry(m,node_name=n,geom_name=n)
 sc.export(f"{OUT}/asm_P3_full_arm.glb")

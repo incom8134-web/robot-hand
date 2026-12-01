@@ -190,9 +190,9 @@
   "warning": "the SMPS was ~1 kg of ballast low in the base; it is gone, so fill the recess or the arm will tip when the hand reaches"
  },
  "overall_mm": [
-  172.1,
+  186.0,
   92.0,
-  426.3
+  446.2
  ],
  "total_print_cm3": 435.2,
  "palm_cover": {
@@ -215,5 +215,40 @@
    "long_axis": 24.1
   },
   "note": "no ballast recess in v4; base must be bolted down"
+ },
+ "hand": {
+  "method": "all joints on measured pin holes; glue pairs bed to bed",
+  "knuckle_lugs": {
+   "index": [
+    -36.16,
+    -50.24,
+    10.8
+   ],
+   "middle": [
+    -9.22,
+    -54.48,
+    11.04
+   ],
+   "ring": [
+    21.49,
+    -45.42,
+    11.13
+   ],
+   "pinky": [
+    45.06,
+    -32.6,
+    9.65
+   ]
+  },
+  "overlaps_mm3": {
+   "fingers_vs_wrist": 0.0,
+   "fingers_vs_hand_cover": 0.0,
+   "digit_vs_digit": 0.0,
+   "thumb_vs_wrist": 0.0,
+   "hand_vs_forearm": 0.0,
+   "finger_joints_max": 0.57,
+   "thumb_tongue_joint": 2.75
+  },
+  "knuckle_sweep": "free 0..90 deg toward the palm, blocked toward the back"
  }
 }

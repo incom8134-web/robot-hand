@@ -2,78 +2,101 @@
  "hinge": {
   "bore_dia": 8.2,
   "axis_deg_from_x": 85,
-  "at": [
-   -32.1,
-   2.8,
-   9.5
-  ],
   "fork_gap_mm": 33.0,
   "thumb_base_bore": [
    8.3,
    28.0
-  ]
+  ],
+  "axial_position": 8.75,
+  "base_orientation": "reversed end-for-end vs the 14:27 check; this way gives 0 mm3 and curls toward the palm"
  },
- "sweep": [
+ "tongue_to_base": "tongue piece bed face on the base's 22.9 x 18.4 side wall, windows centred (wall 9.3 x 11.2, tongue 8.9 x 10.2)",
+ "chain": "base + tongue | fork 0 + fork 1 | tongue 5 + tip 4",
+ "whole_thumb_sweep": [
   {
-   "angle_from_straight_out": -45,
-   "vs_wrist_mm3": 0.2,
-   "vs_hand_cover_mm3": 946.5
+   "bolt_deg": -45,
+   "vs_wrist_mm3": 76.1,
+   "vs_hand_cover_mm3": 1043.7,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 17.0,
+   "low_z": -50.0
   },
   {
-   "angle_from_straight_out": -30,
+   "bolt_deg": -30,
+   "vs_wrist_mm3": 28.6,
+   "vs_hand_cover_mm3": 771.5,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 17.0,
+   "low_z": -35.0
+  },
+  {
+   "bolt_deg": -15,
+   "vs_wrist_mm3": 1.8,
+   "vs_hand_cover_mm3": 406.9,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 18.0,
+   "low_z": -17.0
+  },
+  {
+   "bolt_deg": 0,
    "vs_wrist_mm3": 0.0,
-   "vs_hand_cover_mm3": 722.4
+   "vs_hand_cover_mm3": 0.0,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 20.0,
+   "low_z": -3.0
   },
   {
-   "angle_from_straight_out": -15,
+   "bolt_deg": 15,
    "vs_wrist_mm3": 0.0,
-   "vs_hand_cover_mm3": 258.9
+   "vs_hand_cover_mm3": 3.5,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 36.0,
+   "low_z": -0.0
   },
   {
-   "angle_from_straight_out": 0,
+   "bolt_deg": 30,
    "vs_wrist_mm3": 0.0,
-   "vs_hand_cover_mm3": 0.0
+   "vs_hand_cover_mm3": 0.1,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 54.0,
+   "low_z": -0.0
   },
   {
-   "angle_from_straight_out": 15,
-   "vs_wrist_mm3": 2.2,
-   "vs_hand_cover_mm3": 0.0
+   "bolt_deg": 45,
+   "vs_wrist_mm3": 0.4,
+   "vs_hand_cover_mm3": 0.0,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 69.0,
+   "low_z": 1.0
   },
   {
-   "angle_from_straight_out": 30,
-   "vs_wrist_mm3": 28.9,
-   "vs_hand_cover_mm3": 0.0
+   "bolt_deg": 60,
+   "vs_wrist_mm3": 15.0,
+   "vs_hand_cover_mm3": 0.0,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 81.0,
+   "low_z": 1.0
   },
   {
-   "angle_from_straight_out": 45,
-   "vs_wrist_mm3": 76.2,
-   "vs_hand_cover_mm3": 0.0
+   "bolt_deg": 75,
+   "vs_wrist_mm3": 50.7,
+   "vs_hand_cover_mm3": 0.0,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 88.0,
+   "low_z": 2.0
   },
   {
-   "angle_from_straight_out": 60,
-   "vs_wrist_mm3": 114.3,
-   "vs_hand_cover_mm3": 0.0
-  },
-  {
-   "angle_from_straight_out": 75,
-   "vs_wrist_mm3": 176.8,
-   "vs_hand_cover_mm3": 0.0
-  },
-  {
-   "angle_from_straight_out": 90,
-   "vs_wrist_mm3": 450.8,
-   "vs_hand_cover_mm3": 0.0
-  },
-  {
-   "angle_from_straight_out": 105,
-   "vs_wrist_mm3": 810.4,
-   "vs_hand_cover_mm3": 0.0
+   "bolt_deg": 90,
+   "vs_wrist_mm3": 283.0,
+   "vs_hand_cover_mm3": 0.0,
+   "vs_fingers_mm3": 0.0,
+   "tip_z": 91.0,
+   "low_z": 2.0
   }
  ],
- "positive_angle": "toward the palm",
+ "positive": "toward the palm",
  "not_checked": [
-  "the two outer thumb joints",
   "tendon path from the forearm to the thumb",
-  "the thumb in the assembly STL is still drawn at Prototype B's schematic position, not on this hinge"
+  "thumb cover (coverfinger body 0) is not placed"
  ]
 }
