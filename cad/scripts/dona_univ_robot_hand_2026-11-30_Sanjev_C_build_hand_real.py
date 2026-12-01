@@ -46,7 +46,7 @@ def thumb(fixed,th=0.0):
     C=np.array([-18.8,8.3]); Dd=np.array([-2.1,22.8]); u=(Dd-C)/np.linalg.norm(Dd-C); nrm=np.array([u[1],-u[0]])
     e1=np.array([0.238,-0.971,0.0]); e2=np.array([0.971,0.237,0.0])                 # tongue base: long edge, short edge
     Rm=np.eye(4); Rm[:3,:3]=np.column_stack([[u[0],u[1],0],[0,0,1.0],[nrm[0],nrm[1],0]])@np.column_stack([e1,e2,[0,0,1.0]]).T
-    wall=np.array([*(C+u*8.75),8.0]); M2=M@Tm(wall)@Rm@Tm([-17.65,-26.0,0.0])
+    wall=np.array([*(C+u*8.75),8.65]); M2=M@Tm(wall)@Rm@Tm([-17.65,-26.0,0.0])
     base=B[3].copy(); base.apply_transform(M); t2=B[2].copy(); t2.apply_transform(M2)
     from digit_meas import measure
     m2=measure(B[2]); ax=np.radians(m2["axis"]); h=M2@np.array([m2["hinge_xy"][0],m2["hinge_xy"][1],m2["z"],1.0])
@@ -64,7 +64,7 @@ def thumb(fixed,th=0.0):
     D1=D0@Tm(h1); out=[base,t2]
     for ms,D in ((p1,D0),(p2,D1)):
         for q in ms: q=q.copy(); q.apply_transform(D); out.append(q)
-    return out,dict(D0=D0,L1=float(h1[2]),bolt_angle=th,joint_side=s,joint_sweep_0_20_40_60=tot,other_side_sweep=other,distal_dir=np.round(D0[:3,2],2).tolist(),flex_toward=np.round(-D0[:3,1],2).tolist())
+    return out,dict(M=M,D0=D0,L1=float(h1[2]),bolt_angle=th,joint_side=s,joint_sweep_0_20_40_60=tot,other_side_sweep=other,distal_dir=np.round(D0[:3,2],2).tolist(),flex_toward=np.round(-D0[:3,1],2).tolist())
 def round_end(c):
     """+1 if the rounded (narrow) end of a cover is at its print +Y end, else -1"""
     V=c.vertices; y0,y1=V[:,1].min(),V[:,1].max()
@@ -97,9 +97,17 @@ def build():
         ms,r=finger(fn,mesh,c0,ang,fixed); body=trimesh.util.concatenate(ms[:2])
         cq,dep=seat_cover(covs[ci],r["D0"],r["L1"],body); r["cover_offset"]=dep; r.pop("D0"); rep[nm]=r
         parts+= [(f"{nm}_{k}",q) for k,q in enumerate(ms)]+[(f"{nm}_cover",cq)]
-    tm,r=thumb(fixed); D0t=r.pop("D0"); L1t=r.pop("L1")
-    clen=float(np.sort(covs[0].extents)[-1]); zc=L1t+1.0-clen/2                      # distal end level with the first phalanx, like the fingers
-    tq,dep=seat_cover(covs[0],D0t,L1t,trimesh.util.concatenate(tm[:4]+[cover,fixed]),zc=zc); r["cover_offset"]=dep; r["cover_len"]=round(clen,1); r["L1"]=round(L1t,1)
+    tm,r=thumb(fixed); D0t=r.pop("D0"); L1t=r.pop("L1"); Mb=r.pop("M")
+    # Thumb cover: lies flat on the back of the hand beside the hand cover (seen in the InMoov build video at 52:05),
+    # bed face on the thumb base's bed face, screwed through its dia 2.5 countersunk hole into the dia 2.5 hole in
+    # the base. The angle about that screw is taken where it clears the hand cover and overlaps the thumb least.
+    HB=np.array([-20.23,12.34]); HC=np.array([8.91,21.3]); cov0=covs[0]; rest=trimesh.util.concatenate(tm+[cover,fixed]); best=None
+    thumb_pts=np.vstack([q.vertices for q in tm])
+    for ang in range(170,236,5):
+        K=Mb@Tm([HB[0],HB[1],0.0])@Rz(ang)@Rx(180)@Tm([-HC[0],-HC[1],-cov0.bounds[0,2]])
+        q=cov0.copy(); q.apply_transform(K); v=float(Int(q,rest).volume); hv=float(Int(q,cover).volume)
+        if best is None or (hv<1.0 and v<best[0]): best=(v,hv,ang,q)
+    v,d,ang,tq=best; r["cover_angle_about_screw_deg"]=ang; r["cover_overlap_mm3"]=round(v,2)
     rep["thumb"]=r; parts+=[(f"thumb_{k}",q) for k,q in enumerate(tm)]+[("thumb_cover",tq)]
     return parts,rep
 if __name__=="__main__":

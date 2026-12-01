@@ -15,6 +15,7 @@ The hand itself (fingers, thumb, palm) goes together as in the official
 3. Ring/pinky pieces go on the large wrist part with the **80 mm printed bolt**.
 4. Thumb base goes in the wrist fork with a **53 mm printed bolt**.
 5. Finger covers go on the back of the first segment of each finger, **round end toward the fingertip**.
+   The thumb cover lies flat on the back of the hand beside the main cover, over the thumb mount, with one screw into the thumb base.
 6. Leave the back-of-hand cover off until the tendons are in.
 
 ## 2. Servos and drums

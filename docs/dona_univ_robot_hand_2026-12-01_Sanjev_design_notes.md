@@ -147,6 +147,27 @@ that bed (measured earlier). The clamp-pocket plate does the same job for this s
 InMoov gear wrist in the video is its rotating-wrist kit, whose files are not in this
 project; `robcap3V2` (the plain InMoov wrist cap) fits the InMoov shells, not this forearm.
 
+## Thumb cover — corrected 2026-12-02
+
+The thumb cover (largest body of `coverfinger1`) was drawn on the thumb's first segment, where
+it stuck out like a fin. That was a guess and it was wrong. In the InMoov build video
+(Xander DIY, 52:05 and 52:30) it lies **flat on the back of the hand, beside the hand cover**,
+over the thumb mount, held by one screw.
+
+It is now placed that way: bed face on the thumb base's bed face, which is level with the back
+of the wrist part, its Ø2.5 countersunk hole on the Ø2.5 hole in the thumb base. The thumb is
+drawn at its rest position again (straight out).
+
+- Measured: the cover's screw hole and the thumb-base hole are both Ø2.5; the cover spans
+  hand Z −6.3 … 0.0, the same side and level as the hand cover; 0.0 mm³ against the hand
+  cover, wrist, thumb base, fingers and everything else, **except** the thumb's tongue piece.
+- **Not resolved:** it overlaps the thumb tongue piece by 114 mm³. The tongue piece stands
+  2.5 mm proud of the back plane where the cover lies, so either the tongue piece sits
+  slightly differently on the base than I worked out, or the cover's angle about its screw
+  is off (it was chosen as the angle that clears the hand cover and overlaps the thumb
+  least; nothing on the parts fixes it). Check both against the printed parts.
+- The tongue piece was also moved 0.65 mm so its edge is flush with the base's bed face.
+
 ## Servo layout 2 + 2 + 1 — 2026-12-01 (replaces the single row of five)
 
 The five servos now stand two side by side, like the InMoov bed, instead of in one row:
@@ -262,8 +283,8 @@ That is replaced. `cad/scripts/..._C_build_hand_real.py` places every piece from
   (38.7 middle, 36.7 index, 35.1 ring, 33.4 pinky), **rounded end toward the fingertip,
   square end at the knuckle** (three were the wrong way round before; fixed and asserted
   in the script).
-- **Thumb cover** — the large body of `coverfinger1`, on the back of the thumb's first
-  phalanx, rounded end toward the tip, its far end level with the end of that phalanx.
+- **Thumb cover** — see "Thumb cover — corrected 2026-12-02" above; the placement first
+  written here was wrong.
 - **Thumb** — base on the Ø8 bolt in the wrist's 33 mm fork; tongue piece glued onto the
   base's side wall, the two matching windows centred; then fork 0 + fork 1, tongue 5 + tip 4.
   It points out sideways and forward and curls toward the palm.
