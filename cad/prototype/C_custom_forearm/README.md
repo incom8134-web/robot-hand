@@ -5,7 +5,7 @@ servo plate, under a two-half cosmetic shell, on a small rounded base holding on
 100 × 60 controller. Power is an external DC adapter — there is no mains supply inside. The classic InMoov 18939 right hand sits on top with
 the InMoov engraving removed. No branding on the hand — the Jinie icon is on the base lid only.
 
-Overall 172 × 92 × 432 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
+Overall 172 × 92 × 426 mm (the hand is wider than the 132 × 92 base). Nothing has been printed.
 
 ---
 
@@ -57,41 +57,33 @@ The STS3215 has no mounting ears and Feetech does not publish its screw-hole pat
   ten Ø2.6 holes in two rows of five.
 - Elbow flange, four M4 at X ±19, Y centre ±16, matching the base lid.
 
-## Base — revised 2026-12-01, no SMPS, small footprint
+## Base — revised 2026-12-01, no SMPS, low box
 
-The LRS-350-12 is gone. Power comes from an **external DC adapter** through a panel-mount
-jack, so no mains enters the product: no IEC inlet, no earth bonding, no mains wiring by a
-qualified person, and far less heat in a printed enclosure.
+Power comes from an **external DC adapter** through a panel-mount jack; no mains enters the
+product.
 
-**132 × 92 × 41 mm overall** (second revision the same day; before that 170 × 115 × 49, and
-240 × 160 × 72 with the SMPS). 10 mm plan radius, 3 mm bullnose.
+**132 × 92 × 33 mm body, 35 mm at the arm pad** (third revision the same day: 41 mm, before
+that 170 × 115 × 49, and 240 × 160 × 72 with the SMPS).
 
-The size is set by the contents and cannot go much lower: the 100 × 60 board lying flat needs
-110 × 70 outside before the four lid posts, and the height is 8 floor + 4 standoff + 21.6
-board envelope + 1.4 clearance + 4 lid + 2 pad.
+Height stack: 3 floor + 3 standoff + **21.6 board envelope** + 1.4 clearance + 4 lid. Only the
+board is left to cut. 21.6 mm is the controller envelope taken from Prototype B's STEP, not a
+measured board: every millimetre the real board's tallest part is under that comes straight
+off `H` in `BASE4` (params). Footprint is likewise set by the 100 × 60 board.
 
-- `20_base_pan` — four M3 standoffs for the board, four lid posts in the corners, Ø4 side
-  vents, the rear service panel opening, and **two Ø5.5 bolt-down holes** at X ±58.
-- `22_rear_panel` — Ø8.0 DC jack hole and a 14 × 11 USB/cable slot.
-  **Both are starting points: redrill the panel for the jack and connector you actually buy.**
-- `21_base_lid` — arm mount pad (four M4 at X ±19, Y ±16, unchanged, so the servo plate still
-  bolts on), Ø18 cable pass-through, Jinie icon 16 mm wide, 0.6 mm deep. This is the only
-  logo on the product.
+- `20_base_pan` — four M3 standoffs, four lid posts, Ø4 side vents, rear panel opening, and
+  **two Ø5.5 bolt-down holes** at X ±58.
+- `22_rear_panel` — Ø8.0 DC jack hole and a 14 × 11 USB/cable slot. Redrill for the parts
+  you actually buy.
+- `21_base_lid` — arm mount pad (four M4 at X ±19, Y ±16, unchanged), Ø18 cable
+  pass-through, Jinie icon 16 mm wide. The M4 nuts sit under the lid, above the board: keep
+  tall components away from X ±19, Y ±16.
 
-### Stability — the cost of the smaller base
+### The base must be bolted down
 
-Computed from the assembly, solid PLA, servos 55 g, board 80 g:
-
-| base | ballast | tip angle, short axis | long axis |
-|---|---|---|---|
-| 170 × 115 (previous) | 490 g | 29° | 40° |
-| **132 × 92 (this one)** | 245 g | **21°** | 29° |
-| 132 × 92, no ballast | none | 17° | 24° |
-
-The underside recess is now **100 × 62 × 5 mm**, about 245 g of steel. Fit it. Even with it,
-21° is easy to knock over and the fingers pulling hard will rock it, so **screw the base down
-through the two bolt-down holes** (M5 into the bench or into a larger plate) whenever the hand
-is running. Standing free is acceptable for display only.
+To get the height down the ballast recess is gone. The whole arm is about 1.1 kg with its
+centre of mass 147 mm up, on a 92 mm deep foot: it tips at **17°** on the short axis (41 mm
+box with ballast: 21°; 170 × 115 box: 29°). That is not a free-standing object. Screw it to
+the bench or to a larger plate through the two M5 holes.
 
 ### Current and the jack
 
@@ -114,7 +106,7 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 466 cm³ solid.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 435 cm³ solid.
 
 ## Hand placement — corrected 2026-12-01
 
@@ -136,6 +128,25 @@ unchanged; only its placement in the assembly and reference STL moved.
 **Inferred, not measured:** the five finger covers were moved to the same face as the hand
 cover, and finger curl direction is still as Prototype B drew it. Check both against the
 printed parts. Prototype B's reference STL should not be used for orientation.
+
+## Thumb check — 2026-12-01
+
+Measured from the STLs (`scripts/..._C_check_thumb.py`, `reports/..._C_report_thumb.json`):
+
+- `WristlargeV4` has a Ø8.2 bore at X −32, Z 9.5 running nearly along the hand (85° from X),
+  two lugs with a 33 mm gap. The thumb base (`thumb5`, largest body) has a matching
+  Ø8.3 × 28 mm bore and is 30 mm long, so it drops into that fork on an 8 mm bolt.
+- Swept on that axis: straight out sideways is clear (0 mm³). Toward the back of the hand it
+  meets the hand cover within 15° — the cover is its back stop. Toward the palm it overlaps
+  the wrist by 29 mm³ at 30°, 114 mm³ at 60°, 177 mm³ at 75° and 451 mm³ at 90°: light
+  rubbing that sanding or print tolerance will decide, and a hard stop near 90°.
+
+So the base joint works, with roughly 60–75° of travel toward the palm.
+
+**Not checked:** the two outer thumb joints, and the tendon path from the forearm to the
+thumb (no tendon guides are modelled anywhere yet). **The thumb in the assembly files is
+still drawn at Prototype B's schematic position, not on this hinge** — as are the fingers.
+The digits in `asm_P3_full_arm` show where parts go, not how they are pinned.
 
 ## Palm
 

@@ -2,20 +2,20 @@
  "base": {
   "X": 132.0,
   "Y": 92.0,
-  "H": 35.0,
+  "H": 29.0,
   "WALL": 3.0,
-  "FLOOR": 8.0,
+  "FLOOR": 3.0,
   "CORNER": 10.0,
   "EDGE": 3.0,
   "LID": 4.0,
   "PAD": 2.0
  },
  "ballast": {
-  "X": 100.0,
-  "Y": 62.0,
-  "Z": 5.0
+  "X": 0,
+  "Y": 0,
+  "Z": 0
  },
- "standoff": 4.0,
+ "standoff": 3.0,
  "pcb": {
   "X": 100.0,
   "Y": 60.0,
@@ -41,8 +41,8 @@
  },
  "panel": {
   "W": 52.0,
-  "H": 24.0,
-  "Z": 9.0
+  "H": 20.0,
+  "Z": 5.0
  },
  "boltdown": {
   "dia": 5.5,
@@ -103,7 +103,7 @@
  "overall": [
   132.0,
   92.0,
-  41.0
+  35.0
  ],
  "note": "v3: footprint and height reduced; bolt-down holes added to recover the lost stability margin"
 }

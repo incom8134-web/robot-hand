@@ -37,3 +37,7 @@ BASE3 = dict(X=132.0, Y=92.0, H=35.0, WALL=3.0, FLOOR=8.0, CORNER=10.0, EDGE=3.0
 BALLAST3 = dict(X=100.0, Y=62.0, Z=5.0)   # recess in the underside, ~245 g of steel
 STANDOFF3 = 4.0
 BOLTDOWN = 5.5                            # thru-holes so the base can be screwed to the bench
+
+# --- v4 base: lowest box the 21.6 mm board envelope allows (user request 2026-12-01) ---
+BASE4 = dict(X=132.0, Y=92.0, H=29.0, WALL=3.0, FLOOR=3.0, CORNER=10.0, EDGE=3.0, LID=4.0, PAD=2.0)
+STANDOFF4 = 3.0                           # no ballast recess: the base MUST be bolted down

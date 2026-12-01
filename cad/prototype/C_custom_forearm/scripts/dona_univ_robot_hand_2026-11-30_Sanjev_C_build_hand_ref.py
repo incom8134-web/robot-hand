@@ -43,7 +43,7 @@ SEG_HOLES=((35.51,-4.66),(15.72,-20.78))           # where the cover's segment h
 def build_right(palm_path=PALM):
     parts=[load("WristlargeV4")]
     for b,h,sg in zip(load("WristsmallV4").split(only_watertight=False),SMALL_HOLES,SEG_HOLES):
-        q=b.copy(); q.apply_translation([sg[0]-h[0],sg[1]-h[1],-b.bounds[0,2]]); parts.append(q)
+        q=b.copy(); q.apply_translation([sg[0]-h[0],sg[1]-h[1],0.8-b.bounds[0,2]]); parts.append(q)
     p=trimesh.load(palm_path,force="mesh")
     p.apply_transform(trimesh.transformations.rotation_matrix(np.pi,[1,0,0]))   # dome to the back of the hand
     p.apply_translation([COVER_SHIFT[0],COVER_SHIFT[1],-p.bounds[1,2]]); parts.append(p)

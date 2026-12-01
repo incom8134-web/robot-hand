@@ -1,0 +1,79 @@
+{
+ "hinge": {
+  "bore_dia": 8.2,
+  "axis_deg_from_x": 85,
+  "at": [
+   -32.1,
+   2.8,
+   9.5
+  ],
+  "fork_gap_mm": 33.0,
+  "thumb_base_bore": [
+   8.3,
+   28.0
+  ]
+ },
+ "sweep": [
+  {
+   "angle_from_straight_out": -45,
+   "vs_wrist_mm3": 0.2,
+   "vs_hand_cover_mm3": 946.5
+  },
+  {
+   "angle_from_straight_out": -30,
+   "vs_wrist_mm3": 0.0,
+   "vs_hand_cover_mm3": 722.4
+  },
+  {
+   "angle_from_straight_out": -15,
+   "vs_wrist_mm3": 0.0,
+   "vs_hand_cover_mm3": 258.9
+  },
+  {
+   "angle_from_straight_out": 0,
+   "vs_wrist_mm3": 0.0,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 15,
+   "vs_wrist_mm3": 2.2,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 30,
+   "vs_wrist_mm3": 28.9,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 45,
+   "vs_wrist_mm3": 76.2,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 60,
+   "vs_wrist_mm3": 114.3,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 75,
+   "vs_wrist_mm3": 176.8,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 90,
+   "vs_wrist_mm3": 450.8,
+   "vs_hand_cover_mm3": 0.0
+  },
+  {
+   "angle_from_straight_out": 105,
+   "vs_wrist_mm3": 810.4,
+   "vs_hand_cover_mm3": 0.0
+  }
+ ],
+ "positive_angle": "toward the palm",
+ "not_checked": [
+  "the two outer thumb joints",
+  "tendon path from the forearm to the thumb",
+  "the thumb in the assembly STL is still drawn at Prototype B's schematic position, not on this hinge"
+ ]
+}
