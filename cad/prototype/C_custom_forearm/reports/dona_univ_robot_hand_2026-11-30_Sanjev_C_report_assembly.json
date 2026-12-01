@@ -27,8 +27,9 @@
  "open": [
   "wrist bolt pattern not replicated",
   "tendon guide eyelets not modelled - resolve before printing the plate",
-  "PCB hole pattern TBD",
-  "IEC and rocker cutouts to be set to bought parts"
+  "PCB hole pattern assumed at +-44/+-24 - TBD",
+  "DC jack hole 8.0 mm - set to the bought part",
+  "USB/cable slot position in the rear panel - set to the board"
  ],
  "parts": {
   "01_palm_top_clean.stl": {
@@ -102,37 +103,37 @@
    "fits_P1S_256": true
   },
   "20_base_pan.stl": {
-   "volume_cm3": 304.98,
+   "volume_cm3": 180.38,
    "extents_mm": [
-    240.0,
-    160.0,
-    65.0
+    170.0,
+    115.0,
+    42.0
    ],
    "watertight": true,
    "fits_P1S_256": true
   },
   "21_base_lid.stl": {
-   "volume_cm3": 270.03,
+   "volume_cm3": 91.09,
    "extents_mm": [
-    240.0,
-    160.0,
-    9.0
+    170.0,
+    115.0,
+    7.0
    ],
    "watertight": true,
    "fits_P1S_256": true
   },
-  "22_pcb_tray.stl": {
-   "volume_cm3": 81.95,
+  "22_rear_panel.stl": {
+   "volume_cm3": 4.45,
    "extents_mm": [
-    232.8,
-    152.8,
-    9.0
+    76.0,
+    3.0,
+    25.4
    ],
    "watertight": true,
    "fits_P1S_256": true
   }
  },
- "total_solid_cm3": 960.4,
+ "total_solid_cm3": 579.3,
  "hand_cross_reference": {
   "against": "B/reference/ref_classic_hand_placed.stl, mirrored in X",
   "C_bounds": [
@@ -166,5 +167,26 @@
   "source": "topsurface6.stl",
   "change": "InMoov engraving removed by lifting upper-surface vertices to the morphologically closed dome; 1158 vertices moved, max lift 2.23 mm; no patch, no seam, no branding added",
   "extents_unchanged": true
+ },
+ "revision": "2026-12-01 - SMPS removed, external DC adapter, PCB-only base",
+ "base": {
+  "outer_mm": [
+   170,
+   115,
+   49
+  ],
+  "was": [
+   240,
+   160,
+   72
+  ],
+  "power": "external DC adapter via panel-mount jack in the removable rear panel",
+  "ballast_recess_mm": [
+   130,
+   78,
+   6
+  ],
+  "ballast_steel_g_approx": 481,
+  "warning": "the SMPS was ~1 kg of ballast low in the base; it is gone, so fill the recess or the arm will tip when the hand reaches"
  }
 }

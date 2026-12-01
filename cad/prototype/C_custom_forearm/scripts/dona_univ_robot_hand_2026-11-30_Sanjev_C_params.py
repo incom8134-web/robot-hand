@@ -24,3 +24,10 @@ BASE = dict(X=240.0, Y=160.0, H=65.0, WALL=3.0, FLOOR=4.0, CHAMFER=8.0, LID=4.0)
 PSU  = dict(X=210.0, Y=110.0, Z=30.0)        # MeanWell LRS-350-12 envelope from the STEP
 CTRL = dict(X=100.0, Y=60.0, Z=21.6)         # controller envelope from the STEP
 P1S  = 256.0                                 # Bambu P1S build volume
+
+# --- v2 base: no SMPS, external DC adapter, PCB only (user decision 2026-12-01) ---
+BASE2 = dict(X=170.0, Y=115.0, H=42.0, WALL=3.0, FLOOR=10.0, CORNER=12.0, EDGE=3.0, LID=4.0, PAD=3.0)
+BALLAST = dict(X=130.0, Y=78.0, Z=6.0)     # recess in the underside for a steel plate, ~490 g
+STANDOFF = 6.0                              # PCB sits this high off the floor
+DCJACK_D = 8.0                              # panel-mount barrel jack - SET TO YOUR PART
+VENT2_D  = 4.0

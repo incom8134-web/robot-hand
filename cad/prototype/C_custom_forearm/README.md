@@ -1,11 +1,11 @@
 # Prototype C — custom forearm, five STS3215 inline, rectangular base
 
 Five Feetech **ST-3215-C018** servos lie across a purpose-built forearm on one ladder-frame
-servo plate, under a two-half cosmetic shell, on a rounded rectangular base holding the
-LRS-350-12 and the 100 × 60 controller. The classic InMoov 18939 right hand sits on top with
+servo plate, under a two-half cosmetic shell, on a small rounded base holding only the
+100 × 60 controller. Power is an external DC adapter — there is no mains supply inside. The classic InMoov 18939 right hand sits on top with
 the InMoov engraving removed. No branding on the hand — the Jinie icon is on the base lid only.
 
-Overall 240 × 160 × 460 mm. Nothing has been printed.
+Overall 170 × 115 × 437 mm. Nothing has been printed.
 
 ---
 
@@ -57,19 +57,34 @@ The STS3215 has no mounting ears and Feetech does not publish its screw-hole pat
   ten Ø2.6 holes in two rows of five.
 - Elbow flange, four M4 at X ±19, Y centre ±16, matching the base lid.
 
-## Base
+## Base — revised 2026-12-01, no SMPS
 
-240 × 160 × 65 mm, 14 mm plan corner radius, 3 mm bullnose on the top and bottom edges.
+The LRS-350-12 is gone. Power comes from an **external DC adapter** through a panel-mount
+jack, so no mains enters the product: no IEC inlet, no earth bonding, no mains wiring by a
+qualified person, and far less heat in a printed enclosure.
 
-- Ventilation is a staggered Ø4.0 grid on both long sides and in the floor, replacing the
-  earlier large slots.
-- Rear panel: IEC C14 inlet cutout 28 × 47.5 (same figure Prototype A used — set it to the
-  bought part) and a rocker switch cutout 19.2 × 13.2, sized for a KCD1-101. **Verify both
-  against the parts you actually buy.**
-- `22_pcb_tray` sits on ledges with an 8 mm air gap over the PSU and carries the 100 × 60
-  controller on four M3 standoffs.
-- Jinie icon engraved 0.6 mm deep, 22 mm wide, on the lid top at X −88. This is the only
-  logo on the product; the hand and forearm carry none.
+170 × 115 × 49 mm overall (was 240 × 160 × 72), 12 mm plan radius, 3 mm bullnose.
+
+- `20_base_pan` — four M3 standoffs for the 100 × 60 board straight on the floor, four lid
+  posts, Ø4 side vents, and a **removable rear service panel** opening.
+- `22_rear_panel` — the panel itself, with a Ø8.0 DC jack hole and a 14 × 11 USB/cable slot.
+  **Both are starting points: redrill the panel for the jack and connector you actually buy.**
+  Reprinting one 4.5 cm³ panel is cheap; reprinting the pan is not.
+- `21_base_lid` — recessed arm mount pad (four M4 at X ±19, Y ±16), Ø18 cable pass-through,
+  Jinie icon 20 mm wide, 0.6 mm deep. This is the only logo on the product.
+
+### Ballast is not optional
+
+The SMPS was about a kilogram sitting low, and it was doing real work holding a 437 mm arm
+down. It is gone. The pan has a **130 × 78 × 6 mm recess in its underside** — fill it with a
+steel plate (about 480 g) or equivalent, or the arm will tip when the hand reaches forward.
+
+### Current and the jack
+
+Size the adapter from the servo stall current: five STS3215 at 12 V, 5 A is realistic for
+finger loads and 10 A is comfortable. A 5.5 × 2.1 mm barrel jack is only good for about 5 A,
+so above that the jack becomes the weak point — fit a larger connector in the rear panel.
+With DC in and USB for data there are two ground paths; tie them at one point.
 
 ## Verification (digital only, nothing printed)
 
@@ -85,8 +100,8 @@ Boolean interference, all against each other:
 | servo plate vs drums | 0.000 |
 | shell left vs shell right | 0.625 (coincident lap face, not interference) |
 
-Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 794 cm³ solid,
-roughly 410 g of PLA at 20 % infill.
+Every part fits the Bambu P1S 256 mm envelope in one piece. Total about 579 cm³ solid,
+roughly 300 g of PLA at 20 % infill.
 
 ## Hand placement — cross-referenced against Prototype B
 
