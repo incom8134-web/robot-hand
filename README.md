@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/Robot_Hand_Logo.png" alt="Robot Hand" width="720">
+</p>
+
 InMoov files and parts derived from them are under
 [CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) (non-commercial).
 Everything else: see [LICENSE.md](LICENSE.md).
