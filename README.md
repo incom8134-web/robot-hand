@@ -100,8 +100,8 @@ first bring-up sketch are in [`firmware/`](firmware/).
 
 The PC control software is in [`software/`](software/): a Python (FastAPI) controller and a browser panel with the
 3D hand model, finger bars and a camera view, in Korean and English, light and dark. It runs today with a
-simulated hand. Camera tracking (OpenCV and MediaPipe) is written but has not been tried on a real camera yet,
-and nothing is connected to the real hand. Start it with `python -m robothand` from the `software/` folder;
+simulated hand. Camera tracking (OpenCV and MediaPipe) has been tested with a webcam and works.
+Nothing is connected to the real hand yet. Start it with `python -m robothand` from the `software/` folder;
 details in the [software README](software/README.md).
 
 # Disclaimer

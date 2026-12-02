@@ -1,15 +1,14 @@
 """Camera hand tracking with OpenCV and MediaPipe.
 
-UNVERIFIED ON REAL HARDWARE: this file was written against the MediaPipe Tasks API but has
-not been run with a webcam, a hand, or the model file. Expect to adjust it. The curl maths it
-relies on (``curl.py``) is unit-tested.
+Tested with a webcam on 2026-12-02 and works. The curl maths it relies on (``curl.py``) is
+also unit-tested on synthetic hands.
 
 Needs, besides the packages in requirements.txt, the model file ``models/hand_landmarker.task``
 (run ``python scripts/download_models.py``).
 
 Left and right: MediaPipe names a hand as seen in the image. The frame is mirrored before
 detection so the panel behaves like a mirror, which swaps the two names back to the person's
-own hands. Check this once with a real hand.
+own hands. If the wrong hand card moves, swap the two names in ``_run``.
 """
 from __future__ import annotations
 

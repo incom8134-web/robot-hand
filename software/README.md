@@ -2,7 +2,7 @@
 
 PC software for the Donga University (동아대) Robot Hand: a Python control server and a browser panel with the camera in the middle and the 3D hand model beside it.
 
-> **Status: runs in demo mode.** The panel, the server and the control loop work and are tested. The hand and the camera are **not connected yet**: the hand is simulated, and camera tracking is written but has never been run with a real camera. See [What works and what does not](#what-works-and-what-does-not).
+> **Status: runs in demo mode.** The panel, the server and the control loop work and are tested. The hand and the camera are **not connected yet**: the hand is simulated, and camera tracking has been tested with a webcam and works. See [What works and what does not](#what-works-and-what-does-not).
 
 ## Stack
 
@@ -36,7 +36,7 @@ python scripts/download_models.py
 python -m robothand --camera 0
 ```
 
-The first command downloads the MediaPipe hand model (about 8 MB) into `models/`. `0` is the camera number; try `1` if you have more than one. **This path is untested**, see below.
+The first command downloads the MediaPipe hand model (about 8 MB) into `models/`. `0` is the camera number; try `1` if you have more than one. Camera tracking was tested with a webcam on 2026-12-02 and works.
 
 ### Tests
 
@@ -81,7 +81,7 @@ software/
 │       ├── base.py            TargetSource: where finger targets come from
 │       ├── demo.py            demo movement, no camera
 │       ├── curl.py            21 landmarks -> five curl values (tested)
-│       └── tracker.py         OpenCV + MediaPipe camera tracking (untested with a camera)
+│       └── tracker.py         OpenCV + MediaPipe camera tracking
 ├── frontend/
 │   ├── index.html             markup only
 │   ├── css/                   tokens.css (colours, spacing), base.css, stage.css
@@ -101,8 +101,8 @@ software/
 | Panel: layout, light and dark, Korean and English, minimize and expand hand cards | Works, checked in Chrome |
 | Control loop, commands (gestures, torque, connect, zero, stop all) | Works, tested |
 | Demo mode with a simulated hand | Works. The numbers are invented, not a model of the STS3215 |
-| Finger curl from hand landmarks | Tested on synthetic hands. The scale constants are guesses and need tuning with a real camera |
-| Camera tracking (`vision/tracker.py`) | **Written, never run** with a webcam, a hand or the model file. Left and right hand mapping needs checking once |
+| Finger curl from hand landmarks | Tested on synthetic hands and with a webcam. The scale constants are first guesses: tune them if a fist does not read near 1 or an open hand near 0 |
+| Camera tracking (`vision/tracker.py`) | Works with a webcam (tested 2026-12-02). The frame is mirrored; if the wrong hand card moves, the left/right swap is in `tracker.py` |
 | Real hand (`devices/serial_device.py`) | **Not implemented.** The PC-to-board message format is not decided. It belongs to the firmware in `firmware/`; this class lists what it has to do |
 | Joint travel in the 3D view | Estimated (fingers 78, 92 and 62 degrees; thumb 42, 46 and 34). Measure on the real hand |
 | Tendon drums in the 3D view | Static, they do not rotate |

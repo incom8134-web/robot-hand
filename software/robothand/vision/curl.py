@@ -4,8 +4,8 @@ Landmark order is MediaPipe's: 0 wrist; thumb 1-4; index 5-8; middle 9-12; ring 
 pinky 17-20, each finger listed from knuckle to tip. Works on any (x, y, z) points, so
 it is unit-tested with synthetic hands and does not need a camera.
 
-The scale constants are first guesses. They have to be tuned against a real camera
-and a real hand before the numbers are trusted to drive the servos.
+The scale constants are first guesses. Tune them if a closed fist does not read near 1
+or an open hand near 0, and before the numbers are trusted to drive real servos.
 """
 from __future__ import annotations
 
