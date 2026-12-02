@@ -1,0 +1,88 @@
+/* Stage grid, cards, 3D wells, tiles, finger strips, dock. */
+/* ---------- stage ---------- */
+.stage{flex:1;display:grid;grid-template-columns:var(--cols,1fr 1.15fr 1fr);gap:var(--s4);padding:0 20px var(--s4);min-height:0;
+  transition:grid-template-columns .38s cubic-bezier(.3,.7,.2,1)}
+.card{position:relative;overflow:hidden}
+.card .body{display:flex;flex-direction:column;gap:var(--s3);flex:1;min-height:0}
+.card.collapsed .body{display:none}
+.rail{display:none}
+.card.collapsed{padding:0;cursor:default}
+.card.collapsed .rail{display:flex;flex:1;flex-direction:column;align-items:center;gap:var(--s4);
+  width:100%;border:0;background:transparent;padding:var(--s4) 0;cursor:pointer;color:var(--fg)}
+.rail:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:var(--r-card)}
+.rail .ibtn{background:var(--chip-on);color:var(--chip-on-fg);border-color:transparent}
+.rail .rname{writing-mode:vertical-rl;font-size:15px;font-weight:500;letter-spacing:.02em}
+.rail .rstat{writing-mode:vertical-rl;font-size:12.5px;color:var(--muted);margin-top:auto}
+.rail .dot{margin-top:2px}
+.card{border-radius:var(--r-card);padding:var(--s3);display:flex;flex-direction:column;gap:var(--s3);min-width:0}
+
+.hero{position:relative;flex:1;min-height:320px;border-radius:var(--r-well);overflow:hidden;background:var(--well)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-radial-gradient(circle at 50% 58%, transparent 0 63px, var(--rings) 63px 64px)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero-top{position:absolute;top:18px;left:20px;right:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s3);pointer-events:none}
+.hero-top > *{pointer-events:auto}
+.display{font-size:38px;font-weight:300;letter-spacing:-.025em;line-height:1.08}
+.hero-bl{position:absolute;left:16px;bottom:16px;display:flex;align-items:center;gap:var(--s2)}
+.tech{position:absolute;right:18px;bottom:16px;text-align:right;font-family:var(--mono);font-size:10px;
+  letter-spacing:.07em;line-height:1.75;color:var(--hero-muted);text-transform:uppercase;pointer-events:none}
+.tech b{font-weight:500;color:var(--fg)}
+#card-right .hero-bl{left:auto;right:16px;flex-direction:row-reverse}
+#card-right .tech{right:auto;left:18px;text-align:left}
+.loading{position:absolute;inset:0;display:grid;place-items:center;color:var(--hero-muted);font-size:13px;transition:opacity .25s}
+.loading.gone{opacity:0;pointer-events:none}
+
+/* ---------- metric tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tiles.two{grid-template-columns:1fr 1fr}
+.tile{position:relative;min-height:88px;border-radius:var(--r-tile);padding:12px 14px;
+  background:var(--tile);border:1px solid var(--tile-edge);box-shadow:var(--tile-shadow);
+  display:flex;flex-direction:column;justify-content:space-between}
+.tile .k{font-size:12.5px;color:var(--muted)}
+.tile .v{font-size:30px;font-weight:300;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+.tile .u{font-size:13px;font-weight:400;color:var(--muted);margin-left:3px;letter-spacing:0}
+.tile .ic{position:absolute;right:12px;bottom:12px;width:24px;height:24px;color:var(--accent)}
+.tile .led{position:absolute;top:14px;right:14px;width:8px;height:8px;border-radius:50%;background:var(--ok-dot)}
+.tile .led.warn{background:var(--warn)}
+.tile .led.idle{background:var(--muted)}
+.tile .state{font-size:22px;font-weight:400;letter-spacing:-.01em}
+.tile .note{font-size:12px;color:var(--muted)}
+
+/* ---------- finger strip ---------- */
+.strip{display:flex;flex-direction:column;gap:9px;padding:var(--s1) var(--s2)}
+.frow{display:flex;align-items:center;gap:var(--s3)}
+.fname{min-width:36px;font-size:13px;font-weight:500;flex:none}
+.fid{width:26px;font-family:var(--mono);font-size:10.5px;color:var(--muted);flex:none}
+.track{position:relative;flex:1;height:10px;border-radius:var(--r-pill);background:var(--track);min-width:0}
+.track .act{position:absolute;top:0;bottom:0;left:0;width:0%;border-radius:var(--r-pill);background:var(--bar)}
+.track .cmd{position:absolute;top:50%;left:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;
+  background:var(--accent);border:2.5px solid var(--page);box-sizing:border-box}
+.smooth .act,.smooth .cmd{transition:width .1s linear,left .1s linear}
+.fgap{width:46px;text-align:right;font-family:var(--mono);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;flex:none}
+.fgap.hi{color:var(--warn);font-weight:500}
+
+.chips{display:flex;gap:var(--s2);flex-wrap:wrap;padding:0 var(--s1) var(--s1)}
+
+/* ---------- centre extras ---------- */
+.ghostrow{padding:0 var(--s2) var(--s1)}
+  color:transparent;background:linear-gradient(180deg,var(--ghost-a),var(--ghost-b));-webkit-background-clip:text;background-clip:text;user-select:none}
+.hint{font-size:12.5px;color:var(--muted);max-width:46ch}
+
+/* ---------- dock ---------- */
+.dock{margin:0 20px 20px;border-radius:var(--r-card);padding:var(--s3) var(--s4);display:flex;align-items:center;gap:var(--s3);flex-wrap:wrap}
+.dock .lbl{font-size:12.5px;color:var(--muted);margin-right:var(--s1)}
+.sys{margin-left:auto;display:flex;gap:var(--s5);font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.sys b{font-weight:500;color:var(--fg);margin-left:6px;font-variant-numeric:tabular-nums}
+
+.en .ko{display:none}
+.ko-only .en{display:none}
+@media (max-width:1240px){ .stage{grid-template-columns:1fr} .sys{margin-left:0}
+  .card.collapsed .rail{flex-direction:row;padding:var(--s3) var(--s4)}
+  .rail .rname,.rail .rstat{writing-mode:horizontal-tb;margin-top:0}.rail .rstat{margin-left:auto} }
+@media (prefers-reduced-motion:reduce){ .smooth .act,.smooth .cmd,.loading,.stage{transition:none} }
+
+/* ---------- status notice and live camera ---------- */
+.notice[hidden]{display:none}
+.notice.err{background:var(--stop);color:#fff;border-color:transparent}
+.hero img.feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.hero img.feed[hidden]{display:none}

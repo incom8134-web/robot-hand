@@ -1,0 +1,60 @@
+/* Design tokens: spacing, radii, type, and the light and dark colour sets. */
+@font-face{font-family:"Outfit";src:url("../assets/outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
+
+:root{
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --r-card:28px; --r-well:22px; --r-tile:20px; --r-pill:999px;
+  --sans:"Outfit","Noto Sans KR",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+
+/* ============ light: soft sky, white glass, teal ============ */
+body{
+  --page:#E3E8F0;
+  --backdrop:
+    radial-gradient(60% 50% at 10% 0%, rgba(255,255,255,.95) 0%, rgba(255,255,255,0) 70%),
+    radial-gradient(50% 45% at 100% 8%, #C9D6E7 0%, rgba(201,214,231,0) 70%),
+    radial-gradient(60% 50% at 50% 112%, #CFDAE9 0%, rgba(207,218,233,0) 70%);
+  --glass:rgba(255,255,255,.66); --glass-edge:rgba(255,255,255,.95);
+  --shadow:0 18px 40px rgba(34,52,84,.10), 0 2px 6px rgba(34,52,84,.05);
+  --tile:rgba(255,255,255,.92); --tile-edge:rgba(255,255,255,1); --tile-shadow:0 6px 16px rgba(34,52,84,.07);
+  --chip:rgba(255,255,255,.82); --chip-edge:rgba(255,255,255,1);
+  --chip-on:#0F172A; --chip-on-fg:#FFFFFF;
+  --well:
+    radial-gradient(42% 30% at 72% 26%, rgba(255,255,255,.9), rgba(255,255,255,0) 70%),
+    radial-gradient(36% 24% at 22% 62%, rgba(255,255,255,.6), rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#C3D0E0 0%,#D7E0EB 58%,#E8EDF4 100%);
+  --rings:rgba(15,23,42,.045);
+  --fg:#0F172A; --muted:#55617A; --hero-muted:#46526A;
+  --accent:#0E8F99; --accent-fill:linear-gradient(90deg,#2CC0C8,#7FCE5E); --accent-fg:#06262B;
+  --cta:linear-gradient(90deg,#2CC0C8,#7FCE5E); --cta-fg:#06262B;
+  --track:#DCE3EC; --bar:#0F172A;
+  --ok:#12804A; --ok-dot:#22B573; --warn:#8A5300; --stop:#D13438;
+  --ghost-a:rgba(15,23,42,.10); --ghost-b:rgba(15,23,42,0);
+  --notice:rgba(255,255,255,.6); --notice-fg:#4A3B12;
+}
+/* ============ dark: deep violet, smoked glass ============ */
+body.dark{
+  --page:#11071E;
+  --backdrop:
+    radial-gradient(62% 46% at 50% -12%, #6A2BD9 0%, rgba(106,43,217,0) 72%),
+    radial-gradient(42% 42% at 0% 100%, #3F1A86 0%, rgba(63,26,134,0) 70%),
+    radial-gradient(42% 42% at 100% 100%, #4A1D96 0%, rgba(74,29,150,0) 70%);
+  --glass:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.04));
+  --glass-edge:rgba(255,255,255,.14);
+  --shadow:0 24px 60px rgba(6,2,14,.45);
+  --tile:rgba(255,255,255,.07); --tile-edge:rgba(255,255,255,.11); --tile-shadow:none;
+  --chip:rgba(255,255,255,.10); --chip-edge:rgba(255,255,255,.16);
+  --chip-on:#FFFFFF; --chip-on-fg:#1A0B33;
+  --well:
+    radial-gradient(46% 38% at 50% 58%, rgba(150,92,255,.34), rgba(150,92,255,0) 70%),
+    linear-gradient(180deg, rgba(52,22,104,.70), rgba(13,5,24,.86));
+  --rings:rgba(255,255,255,.07);
+  --fg:#FFFFFF; --muted:rgba(255,255,255,.72); --hero-muted:rgba(255,255,255,.74);
+  --accent:#B98CFF; --accent-fill:linear-gradient(90deg,#8B4DF5,#B57BFF); --accent-fg:#FFFFFF;
+  --cta:linear-gradient(135deg,#8B4DF5,#6D28D9); --cta-fg:#FFFFFF;
+  --track:rgba(255,255,255,.12); --bar:#FFFFFF;
+  --ok:#5BE7A2; --ok-dot:#3EE08F; --warn:#FFC25C; --stop:#D13438;
+  --ghost-a:rgba(255,255,255,.16); --ghost-b:rgba(255,255,255,0);
+  --notice:rgba(255,255,255,.07); --notice-fg:rgba(255,255,255,.82);
+}

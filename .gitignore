@@ -23,3 +23,10 @@ CLAUDE.md
 prompts/
 *_AGENTS_log_entry.md
 cad/prototype/C_custom_forearm/DELETE_THESE.txt
+
+# third-party (InMoov) based CAD: kept locally, not published in the current tree
+cad/original/
+cad/archive/
+cad/assembly/
+cad/step/
+cad/stl/01_palm_top_clean.stl

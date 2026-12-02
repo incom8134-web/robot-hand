@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Robot Hand</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%230E8F99'/%3E%3Cpath d='M7 12.5V7.3a1.4 1.4 0 0 1 2.8 0v4.2M9.8 11.3V5.6a1.4 1.4 0 0 1 2.8 0v5.7M12.6 11.8V7a1.4 1.4 0 0 1 2.8 0v6.8c0 2.8-1.9 4.8-4.5 4.8s-4.6-1.8-4.6-4.1v-2.4' fill='none' stroke='white' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/stage.css">
+<script type="importmap">
+{"imports":{
+  "three":"./vendor/three/three.module.js",
+  "three/addons/":"./vendor/three/addons/"
+}}
+</script>
+</head>
+<body class="ko-only">
+<div class="backdrop" aria-hidden="true"></div>
+<div class="app">
+
+  <p class="notice" id="notice" role="status" hidden></p>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M7 12.5V7.3a1.4 1.4 0 0 1 2.8 0v4.2M9.8 11.3V5.6a1.4 1.4 0 0 1 2.8 0v5.7M12.6 11.8V7a1.4 1.4 0 0 1 2.8 0v6.8c0 2.8-1.9 4.8-4.5 4.8s-4.6-1.8-4.6-4.1v-2.4"/></svg>
+      </span>
+      <div>
+        <div class="nm">Robot Hand</div>
+        <div class="tag"><span class="ko">라이브 제어판</span><span class="en">Live control panel</span></div>
+      </div>
+    </div>
+    <div class="tools">
+      <span class="chip"><i class="dot off" id="dot"></i><span class="ko">연결</span><span class="en">Connected</span><span class="num" id="conncount">0 / 0</span></span>
+      <div class="seg" role="group" aria-label="언어 / Language">
+        <button type="button" id="lko" aria-pressed="true">한국어</button>
+        <button type="button" id="len" aria-pressed="false">EN</button>
+      </div>
+      <div class="seg" role="group" aria-label="화면 밝기 / Appearance">
+        <button type="button" id="thlight" aria-pressed="true"><span class="ko">밝게</span><span class="en">Light</span></button>
+        <button type="button" id="thdark" aria-pressed="false"><span class="ko">어둡게</span><span class="en">Dark</span></button>
+      </div>
+      <button type="button" class="chip stop" id="estop"><span class="ko">전체 정지</span><span class="en">Stop all</span></button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <section class="card glass" id="card-left"></section>
+
+    <section class="card glass" id="card-camera">
+      <div class="hero">
+        <img class="feed" id="feed" alt="" hidden>
+        <canvas id="cam"></canvas>
+        <div class="hero-top">
+          <h2 class="display"><span class="ko">손 추적</span><span class="en">Hand tracking</span></h2>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span class="chip" id="cammode"></span>
+            <button type="button" class="ibtn" id="camtoggle" aria-pressed="true" aria-label="카메라 켜기/끄기 · Camera on/off">
+              <svg class="ic" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="10" rx="3"/><path d="m16 11 5-3v8l-5-3z"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="tech">
+          <div>21 landmarks × 2</div>
+          <div><span class="ko">지연</span><span class="en">delay</span> <b id="lat">—</b></div>
+        </div>
+      </div>
+      <div class="tiles two" id="camtiles"></div>
+      <div class="ghostrow">
+        <p class="hint"><span class="ko">손을 펴고 2초간 유지한 뒤 영점 보정을 누르세요.</span><span class="en">Hold your hand open for two seconds, then press Set zero.</span></p>
+      </div>
+    </section>
+
+    <section class="card glass" id="card-right"></section>
+  </main>
+
+  <div class="dock glass">
+    <span class="lbl"><span class="ko">동작</span><span class="en">Gestures</span></span>
+    <button type="button" class="chip" data-g="rock" aria-pressed="false"><span class="ko">주먹</span><span class="en">Rock</span></button>
+    <button type="button" class="chip" data-g="scissors" aria-pressed="false"><span class="ko">가위</span><span class="en">Scissors</span></button>
+    <button type="button" class="chip" data-g="paper" aria-pressed="false"><span class="ko">보</span><span class="en">Paper</span></button>
+    <button type="button" class="chip" data-g="open" aria-pressed="false"><span class="ko">펴기</span><span class="en">Open</span></button>
+    <button type="button" class="chip cta" id="zero"><span class="ko">영점 보정</span><span class="en">Set zero</span></button>
+    <div class="sys">
+      <span><span class="ko">서보 전원</span><span class="en">Rail</span><b id="volt">—</b></span>
+      <span><span class="ko">총 전류</span><span class="en">Total</span><b id="amps">—</b></span>
+      <span><span class="ko">제어 주기</span><span class="en">Rate</span><b id="hz">—</b></span>
+      <span><span class="ko">마지막 오류</span><span class="en">Last fault</span><b id="fault"></b></span>
+    </div>
+  </div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

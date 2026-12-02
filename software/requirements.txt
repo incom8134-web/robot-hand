@@ -1,0 +1,17 @@
+# Core (panel + demo mode)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+
+# Camera tracking (optional, only needed with --camera)
+# OpenCV 5.x changed how Windows camera backends are chosen; stay on 4.x until that is tested.
+# The contrib build is the one mediapipe depends on; installing both opencv packages makes them overwrite each other.
+opencv-contrib-python>=4.9,<5
+mediapipe>=0.10.14
+numpy>=1.26
+
+# Real hand over USB serial (optional, not implemented yet)
+pyserial>=3.5
+
+# Development
+pytest>=8
+httpx>=0.27

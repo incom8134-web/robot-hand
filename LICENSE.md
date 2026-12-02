@@ -1,20 +1,33 @@
-# License Notice
+# License
 
-Copyright © 2026 지니에듀테크(주) (Genie EduTech Co., Ltd.)
+Copyright © 2026 지니에듀테크(주) (Genie EduTech Co., Ltd.). All rights reserved.
 
-## Mixed licensing
+## Our work
 
-1. **InMoov files and InMoov-derived parts** (`cad/original/**`, `cad/stl/**`, `cad/archive/**` and any part derived from them)
-   are by Gaël Langevin / modifications of his work, under **CC BY-NC 3.0**
-   (https://creativecommons.org/licenses/by-nc/3.0/). Commercial use,
-   sale, or commercial redistribution is **not permitted** without permission from the
-   original author.
+The following are proprietary. Nothing in this repository gives you the right to copy, modify,
+redistribute, publish, sell or use them to build a product, or to train or fine-tune a machine-learning
+model on them, without written permission from Genie EduTech:
 
-2. **Original content by 지니에듀테크(주)** (documentation, prompts, firmware, KiCad
-   schematics, and newly designed parts) — final license **to be decided** by the
-   company. Until then, all rights are reserved; viewing and non-commercial
-   educational use with attribution are permitted.
+- the forearm, wrist cuff, servo plate, drum, base and every other newly designed part
+- the CAD generator scripts and build reports
+- the electronics: schematics, wiring, bills of materials and power budget
+- the firmware
+- the control software in `software/`
+- the documentation, drawings and renders
 
-3. Third-party references are listed in [dona_univ_robot_hand_2026-11-13_Sanjev_attribution.md](dona_univ_robot_hand_2026-11-13_Sanjev_attribution.md).
+Permission to read this repository does not grant any of the rights above.
 
-This notice will be updated once the license audit (Stage S1) is complete.
+## Third-party parts
+
+Some parts started from a third-party open design and are not ours to relicense. They stay under that
+design's own licence, **CC BY-NC 3.0** (https://creativecommons.org/licenses/by-nc/3.0/): non-commercial
+use only, with credit to the original author, Gaël Langevin (InMoov, https://inmoov.fr), and a note of
+what was changed.
+
+Covered by this: the original InMoov files, the hand, fingers, thumb, finger covers and palm cover, and any part
+that is a modification of them. These files are no longer in the current version of this repository (they are
+kept locally), but earlier commits still contain them, so this notice stays. Our modifications to those parts
+are shared under the same CC BY-NC 3.0 terms, because the licence requires it.
+
+Other third-party components keep their own licences: three.js (MIT) and the Outfit, Noto Sans KR and
+IBM Plex Mono typefaces (SIL Open Font License) in `software/`.
