@@ -1,6 +1,6 @@
-# Electronics (version 2)
+# Electronics
 
-Version 2 is the only version in development. **Status: pre-schematic. The board is not production-approved
+**Status: pre-schematic. The board is not production-approved
 and nothing has been built.**
 
 ## What it is
@@ -42,6 +42,5 @@ assignments: UART0 to the PC at 115200 baud, UART1 to the servo bus at 1,000,000
 |---|---|
 | [`dona_univ_robot_hand_2026-11-16_Sanjev_wiring_diagrams.docx`](dona_univ_robot_hand_2026-11-16_Sanjev_wiring_diagrams.docx) | Wiring, block and power diagrams, and why each choice was made (English) |
 | [`동아대_robot_hand_2026-11-16_산지브_wiring_diagrams.docx`](동아대_robot_hand_2026-11-16_산지브_wiring_diagrams.docx) | The same in Korean |
-| [`archive/`](archive/) | Version 1 (Raspberry Pi 5 board), archived in one document |
 
 There is no schematic or PCB layout in the repository yet.

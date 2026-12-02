@@ -30,7 +30,7 @@ An educational five-finger robot hand for physical-AI and Python classes.
 | Hand rested on the forearm, pointed neck | **Smooth wrist cuff**, two M3 into the plate, one M8 bolt through the hand | Something has to hold the hand, and the neck was pointed. |
 | Base 240 × 160 × 72 mm with a mains supply and ballast | Base **132 × 92 × 33 mm** (35 at the arm pad), external DC adapter, no ballast | No mains inside the product. The box got smaller in steps: 240 × 160 × 72, 170 × 115 × 49, 41 mm high, then 33 mm. |
 | Palm cover with the original engraving | Engraving removed, **Robot Hand logo engraved** | Our own mark on the hand. |
-| Controller: Raspberry Pi 5 board with MG996R servos and a stepper base (version 1) | **Version 2**: custom ATmega328PB board, one servo bus, five STS3215; the PC runs the tracking | Version 1 was never built. See [electronics](../electronics/README.md). |
+| Controller: Raspberry Pi 5 board with MG996R servos and a stepper base (earlier concept) | **Current board**: custom ATmega328PB board, one servo bus, five STS3215; the PC runs the tracking | Version 1 was never built. See [electronics](../electronics/README.md). |
 | No control software | Python controller and browser panel in [`software/`](../software/) | Simulated hand now. Webcam tracking tested. The real hand is not connected yet. |
 | Third-party CAD files published in this repository | Not published; kept locally | See [LICENSE.md](../LICENSE.md). |
 

@@ -63,8 +63,7 @@ The mechanical BOM is not written yet ([`bom/`](bom/) is empty). What the design
 | M3 screws | several | lid, board, clamp bar, wrist cuff |
 | Braided fishing line, about 0.8 mm | — | ten tendons |
 
-Screw lengths and counts are not final. The older Raspberry Pi board (version 1) is summarised in
-[`electronics/archive/`](electronics/archive/dona_univ_robot_hand_2026-12-02_Sanjev_version_1_summary.md).
+Screw lengths and counts are not final.
 
 ## CAD files
 
@@ -129,7 +128,7 @@ Build it expecting to adjust it.
 | [`assets/`](assets/) | every picture used in the README and guides |
 | [`cad/`](cad/) | `stl/` parts to print and the `scripts/` that made them |
 | [`docs/`](docs/) | design document, build guide, reference study |
-| [`electronics/`](electronics/) | version 2 controller board and wiring (version 1 archived) |
+| [`electronics/`](electronics/) | controller board and wiring diagrams |
 | [`software/`](software/) | PC control software: Python controller and browser panel |
 | [`firmware/`](firmware/) | board firmware and notes |
 | [`bom/`](bom/) | empty for now |
