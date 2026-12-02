@@ -1,6 +1,6 @@
-# HAEBOT Hand Controller — v2 (final component selection, preliminary layout)
+# Robot Hand Controller — v2 (final component selection, preliminary layout)
 
-Jinie EduTech · HAEBOT Hand i2 V1 · custom controller board that carries a Raspberry Pi 5 on top.
+Jinie EduTech · Robot Hand i2 V1 · custom controller board that carries a Raspberry Pi 5 on top.
 **Status: concept / pre-schematic. Component selection is fixed. The BOM is NOT production-approved.
 See "Validation still required before JLCPCB" in [dona_univ_robot_hand_2026-11-14_Sanjev_power_budget.md](dona_univ_robot_hand_2026-11-14_Sanjev_power_budget.md#9-validation-still-required-before-jlcpcb-owners-list).**
 The old v1 concept (A4988, Pololu buck modules) was removed; it is only in git history (commit 0bed944).
@@ -55,8 +55,8 @@ The old v1 concept (A4988, Pololu buck modules) was removed; it is only in git h
 | [renders/dona_univ_robot_hand_2026-11-14_Sanjev_power_tree_v2.png](renders/dona_univ_robot_hand_2026-11-14_Sanjev_power_tree_v2.png) | power tree, amps and watts per branch |
 | [renders/dona_univ_robot_hand_2026-11-14_Sanjev_layout_top.png](renders/dona_univ_robot_hand_2026-11-14_Sanjev_layout_top.png) | to-scale top view, real package sizes, Pi outline |
 | [renders/dona_univ_robot_hand_2026-11-14_Sanjev_3d_top.png](renders/dona_univ_robot_hand_2026-11-14_Sanjev_3d_top.png), [dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_no_pi.png](renders/dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_no_pi.png), [dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_with_pi.png](renders/dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_with_pi.png) | 3D mock-up with callouts |
-| [dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept.step](dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept.step) | light STEP of the board (no silkscreen text) |
-| [dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept_step_full.zip](dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept_step_full.zip) | full STEP with silkscreen, and board + Pi 5 + standoffs + PI-LINK cable |
+| [dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept.step](dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept.step) | light STEP of the board (no silkscreen text) |
+| [dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept_step_full.zip](dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept_step_full.zip) | full STEP with silkscreen, and board + Pi 5 + standoffs + PI-LINK cable |
 
 Net colours: 12 V red · 6 V orange · 5.1 V yellow · 3.3 V gold · GND green hatched · I²C blue · UART purple · stepper cyan · USB magenta · other grey.
 

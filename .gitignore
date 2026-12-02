@@ -12,3 +12,14 @@ Claude outputs/
 
 # full-arm STEP assembly is > 100 MB (GitHub limit) - regenerate with build_assembly_step.py, keep local
 cad/prototype/A_servos_in_palm/assembly/*.step
+cad/prototype/B_servos_in_forearm/assembly/*.step
+
+# AI-assistant working files: local only, not part of the published project
+AGENTS.md
+CLAUDE.md
+.claude/
+.cursor/
+.codex/
+prompts/
+*_AGENTS_log_entry.md
+cad/prototype/C_custom_forearm/DELETE_THESE.txt

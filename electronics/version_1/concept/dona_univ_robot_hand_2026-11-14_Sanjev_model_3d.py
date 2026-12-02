@@ -1,7 +1,7 @@
 """CadQuery 3D mock-up of the HAEBOT Hand Controller v2 (+ simplified Raspberry Pi 5),
 STEP export and offscreen renders (numpy z-buffer rasteriser, no GPU needed).
 
-Run:  python dona_univ_robot_hand_2026-11-14_Sanjev_model_3d.py            -> ../dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept.step (+ _STEP_full.zip)
+Run:  python dona_univ_robot_hand_2026-11-14_Sanjev_model_3d.py            -> ../dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept.step (+ _STEP_full.zip)
                                        ../renders/dona_univ_robot_hand_2026-11-14_Sanjev_3d_top.png, dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_with_pi.png, dona_univ_robot_hand_2026-11-14_Sanjev_3d_iso_no_pi.png
 """
 import os, sys, math, numpy as np, cadquery as cq
@@ -190,7 +190,7 @@ for txt, p3, g in list(LABELS):
 
 # ------------------------------------------------------------------ STEP export
 def export_step(groups, path, silk=True):
-    asm = cq.Assembly(name="HAEBOT_HandController_v2")
+    asm = cq.Assembly(name="Robot_HandController_v2")
     for i, (n, s, c, g) in enumerate(ITEMS):
         if g in groups and (silk or not n.startswith("silk:") or n == "silk:logo"):
             asm.add(s, name=f"{i:03d}_{n}".replace(" ", "_").replace(":", "_")[:60], color=cq.Color(*c, 1.0))
@@ -313,11 +313,11 @@ if __name__ == "__main__":
     os.makedirs(REND, exist_ok=True)
     import zipfile, tempfile
     # light raw STEP (no silkscreen text) + zip with the full-detail versions (repo keeps huge STEPs zipped)
-    export_step({"board"}, os.path.join(ELEC, "dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept.step"), silk=False)
+    export_step({"board"}, os.path.join(ELEC, "dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept.step"), silk=False)
     tmp = tempfile.mkdtemp()
-    full = [("HAEBOT_HandController_v2_concept_full_silk.step", {"board"}),
-            ("HAEBOT_HandController_v2_concept_with_Pi5.step", {"board", "pi"})]
-    with zipfile.ZipFile(os.path.join(ELEC, "dona_univ_robot_hand_2026-11-14_Sanjev_haebot_handcontroller_v2_concept_step_full.zip"), "w", zipfile.ZIP_DEFLATED) as z:
+    full = [("Robot_HandController_v2_concept_full_silk.step", {"board"}),
+            ("Robot_HandController_v2_concept_with_Pi5.step", {"board", "pi"})]
+    with zipfile.ZipFile(os.path.join(ELEC, "dona_univ_robot_hand_2026-11-14_Sanjev_robot_hand_controller_v2_concept_step_full.zip"), "w", zipfile.ZIP_DEFLATED) as z:
         for fn, g in full:
             export_step(g, os.path.join(tmp, fn)); z.write(os.path.join(tmp, fn), fn)
     print("STEP ok")
