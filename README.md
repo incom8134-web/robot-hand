@@ -2,26 +2,24 @@
   <img src="assets/Robot_Hand_Logo.png" alt="Robot Hand" width="720">
 </p>
 
-InMoov files and parts derived from them are under
-[CC BY-NC 3.0](https://creativecommons.org/licenses/by-nc/3.0/) (non-commercial).
-Everything else: see [LICENSE.md](LICENSE.md).
+Copyright © 2026 지니에듀테크(주) / Genie EduTech. All rights reserved. See [LICENSE.md](LICENSE.md),
+including the notice for third-party parts.
 
-# HAEBOT Hand project
+# Robot Hand
 
 ![Full arm](assets/Full_Arm.png)
 
-HAEBOT Hand is an educational five-finger robot hand by 지니에듀테크(주) / Genie EduTech (Busan),
-for physical-AI and Python classes. The hand is the open-source
-[InMoov](https://inmoov.fr/build-yours/hand-and-forarm) hand by Gaël Langevin. The forearm, wrist and
-base are our own design, built around five Feetech STS3215 serial-bus servos.
+Robot Hand is the Donga University (동아대) five-finger robot hand, an educational hand for physical-AI
+and Python classes. The forearm, wrist, base, electronics and control software are our own design,
+built around five Feetech STS3215 serial-bus servos.
 
-> **Status: CAD only. Nothing has been printed, assembled or tested yet.**
+> **Status: CAD and a simulated control panel only. Nothing has been printed, assembled or tested yet.**
 > Every fit and clearance below was checked in the model, not on real parts.
 
-HAEBOT Hand is:
+Robot Hand is:
 - 5 fingers, each driven by its own servo through two tendons (one closes, one opens)
 - 5 × Feetech STS3215 (12 V serial bus), all in the forearm, arranged 2 + 2 + 1
-- stock InMoov hand, fingers and thumb; custom forearm, wrist cuff and base
+- hand, fingers and thumb from a third-party open design (see [LICENSE.md](LICENSE.md)); custom forearm, wrist cuff and base
 - 450 mm tall on a 132 × 92 × 33 mm base
 - powered from an external 12 V DC adapter; USB for data
 - 3D printable, every part fits a 256 mm bed
@@ -30,8 +28,7 @@ HAEBOT Hand is:
 ![Hand overview](assets/Hand_Overview.png)
 
 Each servo carries a two-groove drum. The two lines of a finger leave from the two sides of the drum,
-pass the drums ahead of them through guide holes, and go through the wrist cuff into the hand —
-the same principle as the InMoov forearm.
+pass the drums ahead of them through guide holes, and go through the wrist cuff into the hand.
 
 ![Tendon system](assets/Tendon_System.png)
 
@@ -43,11 +40,11 @@ the same principle as the InMoov forearm.
     - [3D printing](#3d-printing)
     - [Assembly guide](#assembly-guide)
     - [Electronics and control](#electronics-and-control)
+    - [Control software](#control-software)
 - [Disclaimer](#disclaimer)
 - [Project updates](#project-updates)
     - [To do list](#to-do-list)
     - [Repository layout](#repository-layout)
-    - [Thank you](#thank-you)
 
 # Build resources
 
@@ -76,8 +73,7 @@ STL and STEP files are [here](cad/). The parts to print are listed with sizes in
 
 ![Servo plate](assets/Servo_Plate.png)
 
-The full assembly opens in Fusion 360 from
-[`cad/step/Robot_Hand_Full_Arm.step.zip`](cad/step/) (unzip first).
+The full assembly is kept locally and is not published in this repository.
 
 ![Wrist cuff](assets/Wrist_Cuff.png)
 
@@ -91,15 +87,22 @@ The full assembly opens in Fusion 360 from
 
 [=> Assembly guide](docs/dona_univ_robot_hand_2026-12-01_Sanjev_assembly_guide.md)
 
-The hand itself is assembled as in the official InMoov tutorial; the guide covers what is different
-in this arm.
+The guide covers assembling the hand and what is specific to this arm.
 
 ![Palm cover](assets/Palm_Cover.png)
 
 ## Electronics and control
 
-The controller board, wiring and power notes are in [`electronics/`](electronics/). The board is not
-built yet and there is no firmware in [`firmware/`](firmware/) yet.
+The controller board, wiring and power notes are in [`electronics/`](electronics/). Firmware notes and a
+first bring-up sketch are in [`firmware/`](firmware/).
+
+### Control software
+
+The PC control software is in [`software/`](software/): a Python (FastAPI) controller and a browser panel with the
+3D hand model, finger bars and a camera view, in Korean and English, light and dark. It runs today with a
+simulated hand. Camera tracking (OpenCV and MediaPipe) is written but has not been tried on a real camera yet,
+and nothing is connected to the real hand. Start it with `python -m robothand` from the `software/` folder;
+details in the [software README](software/README.md).
 
 # Disclaimer
 
@@ -119,6 +122,7 @@ Build it expecting to adjust it.
 - [ ] Check finger travel against 31 mm of tendon per half turn
 - [ ] Mechanical BOM with screw lengths
 - [ ] Make the CAD scripts run from this repository
+- [ ] Connect the control panel to the camera and to the board
 - [ ] Firmware and a Python demo
 - [ ] Photos of the real build to replace the renders
 
@@ -127,18 +131,12 @@ Build it expecting to adjust it.
 | Folder | What is in it |
 |---|---|
 | [`assets/`](assets/) | every picture used in the README and guides |
-| [`cad/`](cad/) | `stl/` parts to print, `step/` assembly, generators, InMoov originals, older designs |
+| [`cad/`](cad/) | `stl/` parts to print, `step/` assembly, generators, third-party originals, older designs |
 | [`docs/`](docs/) | assembly guide, printing tips, design notes, benchmark report, brand files |
 | [`electronics/`](electronics/) | controller board versions |
-| [`firmware/`](firmware/), [`bom/`](bom/) | empty for now |
+| [`software/`](software/) | PC control software: Python controller and browser panel |
+| [`firmware/`](firmware/) | board firmware and notes |
+| [`bom/`](bom/) | empty for now |
 | [`prompts/`](prompts/) | project brief |
-
-The layout follows the [Amazing Hand](https://github.com/pollen-robotics/AmazingHand) project.
-
-## Thank you
-
-- Gaël Langevin for [InMoov](https://inmoov.fr), whose hand this is
-- Pollen Robotics, whose Amazing Hand repository this one is organised after
-- Xander DIY, whose step-by-step InMoov build video showed how the tendons are meant to run
 
 ![Company logo](assets/Company_Logo.png)

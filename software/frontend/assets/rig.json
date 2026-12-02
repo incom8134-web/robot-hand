@@ -1,0 +1,193 @@
+{
+ "fingers": {
+  "thumb": {
+   "joints": [
+    [
+     -33.93,
+     284.59,
+     16.37
+    ],
+    [
+     -59.65,
+     291.94,
+     17.49
+    ],
+    [
+     -90.89,
+     315.75,
+     17.42
+    ]
+   ],
+   "parts": [
+    [
+     "hand_thumb_0",
+     "hand_thumb_1"
+    ],
+    [
+     "hand_thumb_2",
+     "hand_thumb_3"
+    ],
+    [
+     "hand_thumb_4",
+     "hand_thumb_5"
+    ]
+   ]
+  },
+  "index": {
+   "joints": [
+    [
+     -36.33,
+     346.29,
+     15.38
+    ],
+    [
+     -39.96,
+     381.76,
+     16.2
+    ],
+    [
+     -41.78,
+     405.23,
+     16.48
+    ]
+   ],
+   "parts": [
+    [
+     "hand_index_0",
+     "hand_index_1",
+     "hand_index_cover"
+    ],
+    [
+     "hand_index_2",
+     "hand_index_3"
+    ],
+    [
+     "hand_index_4",
+     "hand_index_5"
+    ]
+   ]
+  },
+  "middle": {
+   "joints": [
+    [
+     -9.1,
+     348.48,
+     15.53
+    ],
+    [
+     -9.11,
+     388.62,
+     16.0
+    ],
+    [
+     -9.09,
+     413.84,
+     16.28
+    ]
+   ],
+   "parts": [
+    [
+     "hand_middle_0",
+     "hand_middle_1",
+     "hand_middle_cover"
+    ],
+    [
+     "hand_middle_2",
+     "hand_middle_3"
+    ],
+    [
+     "hand_middle_4",
+     "hand_middle_5"
+    ]
+   ]
+  },
+  "ring": {
+   "joints": [
+    [
+     23.23,
+     344.0,
+     15.03
+    ],
+    [
+     25.51,
+     375.28,
+     15.88
+    ],
+    [
+     27.44,
+     397.7,
+     16.08
+    ]
+   ],
+   "parts": [
+    [
+     "hand_ring_0",
+     "hand_ring_1",
+     "hand_ring_cover"
+    ],
+    [
+     "hand_ring_2",
+     "hand_ring_3"
+    ],
+    [
+     "hand_ring_4",
+     "hand_ring_5"
+    ]
+   ]
+  },
+  "pinky": {
+   "joints": [
+    [
+     41.0,
+     337.47,
+     16.27
+    ],
+    [
+     54.37,
+     358.21,
+     17.17
+    ],
+    [
+     59.05,
+     377.84,
+     17.39
+    ]
+   ],
+   "parts": [
+    [
+     "hand_pinky_0",
+     "hand_pinky_1",
+     "hand_pinky_cover"
+    ],
+    [
+     "hand_pinky_2",
+     "hand_pinky_3"
+    ],
+    [
+     "hand_pinky_4",
+     "hand_pinky_5"
+    ]
+   ]
+  }
+ },
+ "static": [
+  "hand_hand_cover",
+  "hand_Wristsmall_ring",
+  "hand_Wristsmall_pinky",
+  "hand_WristlargeV4",
+  "drum_4",
+  "STS3215_4",
+  "drum_3",
+  "STS3215_3",
+  "drum_2",
+  "STS3215_2",
+  "drum_1",
+  "STS3215_1",
+  "drum_0",
+  "STS3215_0",
+  "forearm_shell_right",
+  "forearm_shell_left",
+  "clamp_bar",
+  "servo_plate"
+ ]
+}
