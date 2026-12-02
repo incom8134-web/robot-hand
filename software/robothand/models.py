@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 FINGER_NAMES = ("thumb", "index", "middle", "ring", "pinky")
-# Feetech STS3215 bus IDs, in the same order as FINGER_NAMES (see electronics/version_2).
+# Feetech STS3215 bus IDs, in the same order as FINGER_NAMES (see electronics/).
 SERVO_IDS = (1, 2, 3, 4, 5)
 
 GESTURES: dict[str, tuple[float, ...]] = {

@@ -1,11 +1,13 @@
 # Documents
 
+Two documents, plus one reference study. Everything else is in the folder of the thing it describes.
+
 | Document | What it is |
 |---|---|
-| [Assembly guide](dona_univ_robot_hand_2026-12-01_Sanjev_assembly_guide.md) | Order of assembly for the forearm, wrist, tendons and base |
-| [3D printing tips](dona_univ_robot_hand_2026-12-01_Sanjev_3d_printing_tips.md) | What to print first, orientation and supports |
-| [Design notes](dona_univ_robot_hand_2026-12-01_Sanjev_design_notes.md) | Full engineering record: every decision, check and known weak point |
-| [Revo2 benchmark (DOCX)](dona_univ_robot_hand_2026-11-30_Sanjev_revo2_benchmark_en.docx) | Study of the BrainCo Revo2 hand seen at an exhibition |
-| [`brand/`](brand/) | Company logo files |
+| [Design](dona_univ_robot_hand_2026-12-02_Sanjev_design.md) | The current design: what it is, what changed from the plan, how each part works, the checks done, the weak points |
+| [Build guide](dona_univ_robot_hand_2026-12-02_Sanjev_build_guide.md) | What to print first, orientation and supports, then assembly step by step |
+| [`reference/`](reference/) | Study of the BrainCo Revo2 hand seen at an exhibition (DOCX) |
 
-![Reference: Revo2 at the exhibition](../assets/Reference_Revo2_Exhibition.png)
+Where the rest lives: part files and generators in [`cad/`](../cad/), electronics in
+[`electronics/`](../electronics/), firmware in [`firmware/`](../firmware/), the PC program in
+[`software/`](../software/), pictures and logos in [`assets/`](../assets/).

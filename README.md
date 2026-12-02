@@ -63,12 +63,12 @@ The mechanical BOM is not written yet ([`bom/`](bom/) is empty). What the design
 | M3 screws | several | lid, board, clamp bar, wrist cuff |
 | Braided fishing line, about 0.8 mm | — | ten tendons |
 
-Screw lengths and counts are not final. An older controller BOM is in
-[`electronics/version_1/`](electronics/version_1/).
+Screw lengths and counts are not final. The older Raspberry Pi board (version 1) is summarised in
+[`electronics/archive/`](electronics/archive/dona_univ_robot_hand_2026-12-02_Sanjev_version_1_summary.md).
 
 ## CAD files
 
-STL and STEP files are [here](cad/). The parts to print are listed with sizes in the
+STL files are [here](cad/). The parts to print are listed with sizes in the
 [CAD README](cad/README.md).
 
 ![Servo plate](assets/Servo_Plate.png)
@@ -77,17 +77,13 @@ The full assembly is kept locally and is not published in this repository.
 
 ![Wrist cuff](assets/Wrist_Cuff.png)
 
-## 3D printing
+## Build guide: printing and assembly
 
-[=> 3D printing tips](docs/dona_univ_robot_hand_2026-12-01_Sanjev_3d_printing_tips.md)
+[=> Build guide](docs/dona_univ_robot_hand_2026-12-02_Sanjev_build_guide.md)
 
 ![Base](assets/Base.png)
 
-## Assembly guide
-
-[=> Assembly guide](docs/dona_univ_robot_hand_2026-12-01_Sanjev_assembly_guide.md)
-
-The guide covers assembling the hand and what is specific to this arm.
+The guide covers what to print first, print orientation, and assembling the hand and this arm.
 
 ![Palm cover](assets/Palm_Cover.png)
 
@@ -107,7 +103,7 @@ details in the [software README](software/README.md).
 # Disclaimer
 
 Nothing here has been printed or run. The design has known weak points, listed honestly in the
-[design notes](docs/dona_univ_robot_hand_2026-12-01_Sanjev_design_notes.md): the base tips easily and must be screwed down, the wrist
+[design document](docs/dona_univ_robot_hand_2026-12-02_Sanjev_design.md): the base tips easily and must be screwed down, the wrist
 cuff is held by two M3 screws, and the room for the servo plugs under the servos is tight.
 Build it expecting to adjust it.
 
@@ -131,12 +127,11 @@ Build it expecting to adjust it.
 | Folder | What is in it |
 |---|---|
 | [`assets/`](assets/) | every picture used in the README and guides |
-| [`cad/`](cad/) | `stl/` parts to print, generators and reports |
-| [`docs/`](docs/) | assembly guide, printing tips, design notes, benchmark report, brand files |
-| [`electronics/`](electronics/) | controller board versions |
+| [`cad/`](cad/) | `stl/` parts to print and the `scripts/` that made them |
+| [`docs/`](docs/) | design document, build guide, reference study |
+| [`electronics/`](electronics/) | version 2 controller board and wiring (version 1 archived) |
 | [`software/`](software/) | PC control software: Python controller and browser panel |
 | [`firmware/`](firmware/) | board firmware and notes |
 | [`bom/`](bom/) | empty for now |
-| [`prompts/`](prompts/) | project brief |
 
 ![Company logo](assets/Company_Logo.png)

@@ -30,3 +30,12 @@ cad/archive/
 cad/assembly/
 cad/step/
 cad/stl/01_palm_top_clean.stl
+cad/stl/02_bolt_53mm_print_2.stl
+cad/stl/03_bolt_80mm_print_1.stl
+
+# generated check results (summarised in docs/)
+cad/reports/
+
+# personal study material
+study_notes/
+**/study guide*
