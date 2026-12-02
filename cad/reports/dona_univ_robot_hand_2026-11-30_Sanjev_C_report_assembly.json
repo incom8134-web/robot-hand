@@ -1,0 +1,255 @@
+{
+ "prototype": "C_custom_forearm",
+ "date": "2026-11-30",
+ "printed": false,
+ "interference_mm3": {
+  "shell_vs_servo_plate": 0.0,
+  "shell_vs_clamp_bar": 0.0,
+  "shell_vs_servo_bodies": 0.0,
+  "shell_vs_drums_swept": 0.409,
+  "servo_plate_vs_servo_bodies": 0.0,
+  "servo_plate_vs_drums": 0.0,
+  "shell_left_vs_shell_right": 0.625
+ },
+ "note_on_lap": "coincident lap face, not real interference",
+ "mating_offsets_mm": {
+  "robpart4V4_vs_robpart5V4": -48.0,
+  "robpart3V4_vs_robpart2V4": -40.0
+ },
+ "servo": {
+  "model": "Feetech ST-3215-C018",
+  "L": 45.2,
+  "W": 24.7,
+  "H": 35.0,
+  "count": 5,
+  "pitch_mm": 30.0
+ },
+ "open": [
+  "wrist bolt pattern not replicated",
+  "tendon guide eyelets not modelled - resolve before printing the plate",
+  "PCB hole pattern assumed at +-44/+-24 - TBD",
+  "DC jack hole 8.0 mm - set to the bought part",
+  "USB/cable slot position in the rear panel - set to the board"
+ ],
+ "parts": {
+  "01_palm_top_clean.stl": {
+   "volume_cm3": 48.88,
+   "extents_mm": [
+    94.8,
+    108.3,
+    13.7
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "10_servo_plate.stl": {
+   "volume_cm3": 101.18,
+   "extents_mm": [
+    56.0,
+    51.6,
+    167.5
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "11_clamp_bar.stl": {
+   "volume_cm3": 14.43,
+   "extents_mm": [
+    3.5,
+    39.6,
+    154.5
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "12_forearm_shell_left.stl": {
+   "volume_cm3": 65.29,
+   "extents_mm": [
+    34.8,
+    62.0,
+    202.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "13_forearm_shell_right.stl": {
+   "volume_cm3": 69.32,
+   "extents_mm": [
+    38.0,
+    62.0,
+    202.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "14_tendon_drum_x1.stl": {
+   "volume_cm3": 3.39,
+   "extents_mm": [
+    24.0,
+    24.0,
+    10.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "15_fit_test_spline_coupon.stl": {
+   "volume_cm3": 0.92,
+   "extents_mm": [
+    18.0,
+    18.0,
+    4.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "20_base_pan.stl": {
+   "volume_cm3": 180.38,
+   "extents_mm": [
+    170.0,
+    115.0,
+    42.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "21_base_lid.stl": {
+   "volume_cm3": 91.09,
+   "extents_mm": [
+    170.0,
+    115.0,
+    7.0
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  },
+  "22_rear_panel.stl": {
+   "volume_cm3": 4.45,
+   "extents_mm": [
+    76.0,
+    3.0,
+    25.4
+   ],
+   "watertight": true,
+   "fits_P1S_256": true
+  }
+ },
+ "total_solid_cm3": 579.3,
+ "hand_cross_reference": {
+  "against": "B/reference/ref_classic_hand_placed.stl, mirrored in X",
+  "C_bounds": [
+   [
+    -106.1,
+    -128.4,
+    -17.8
+   ],
+   [
+    49.0,
+    59.4,
+    32.3
+   ]
+  ],
+  "B_mirrored_bounds": [
+   [
+    -106.1,
+    -128.4,
+    -17.8
+   ],
+   [
+    46.6,
+    59.4,
+    32.3
+   ]
+  ],
+  "max_bounds_delta_mm": 2.36,
+  "note": "residual is the right palm's own geometry (topsurface6 X max 49.0 vs lefttopsurface4 mirrored 46.6)"
+ },
+ "palm": {
+  "source": "topsurface6.stl",
+  "change": "InMoov engraving removed by lifting upper-surface vertices to the morphologically closed dome; 1158 vertices moved, max lift 2.23 mm; no patch, no seam, no branding added",
+  "extents_unchanged": true
+ },
+ "revision": "2026-12-01 - SMPS removed, external DC adapter, PCB-only base",
+ "base": {
+  "outer_mm": [
+   170,
+   115,
+   49
+  ],
+  "was": [
+   240,
+   160,
+   72
+  ],
+  "power": "external DC adapter via panel-mount jack in the removable rear panel",
+  "ballast_recess_mm": [
+   130,
+   78,
+   6
+  ],
+  "ballast_steel_g_approx": 481,
+  "warning": "the SMPS was ~1 kg of ballast low in the base; it is gone, so fill the recess or the arm will tip when the hand reaches"
+ },
+ "overall_mm": [
+  186.0,
+  92.0,
+  450.2
+ ],
+ "total_print_cm3": 468.0,
+ "palm_cover": {
+  "fix": "2026-12-01: cover was on the palm side with its segments at the wrist end; now flipped onto the back of the hand",
+  "evidence": "topsurface6 flipped about X meets WristlargeV4's three pilot holes, max residual 0.10 mm; both WristsmallV4 bodies then seat under the cover segments with 0.5 mm3 overlap",
+  "cover_shift_xy": [
+   0.41,
+   8.33
+  ],
+  "interference_mm3": {
+   "cover_vs_wristlarge": 0.0,
+   "cover_vs_wristsmall": 0.0,
+   "cover_vs_forearm": 0.0
+  },
+  "not_verified": "finger cover side and finger curl direction are inferred from the hand cover, not measured"
+ },
+ "stability": {
+  "v4_tip_angle_deg": {
+   "short_axis": 17.3,
+   "long_axis": 24.1
+  },
+  "note": "no ballast recess in v4; base must be bolted down"
+ },
+ "hand": {
+  "method": "all joints on measured pin holes; glue pairs bed to bed",
+  "knuckle_lugs": {
+   "index": [
+    -36.16,
+    -50.24,
+    10.8
+   ],
+   "middle": [
+    -9.22,
+    -54.48,
+    11.04
+   ],
+   "ring": [
+    21.49,
+    -45.42,
+    11.13
+   ],
+   "pinky": [
+    45.06,
+    -32.6,
+    9.65
+   ]
+  },
+  "overlaps_mm3": {
+   "fingers_vs_wrist": 0.0,
+   "fingers_vs_hand_cover": 0.0,
+   "digit_vs_digit": 0.0,
+   "thumb_vs_wrist": 0.0,
+   "hand_vs_forearm": 0.0,
+   "finger_joints_max": 0.57,
+   "thumb_tongue_joint": 2.75
+  },
+  "knuckle_sweep": "free 0..90 deg toward the palm, blocked toward the back"
+ },
+ "parts_in_assembly": 60
+}

@@ -1,0 +1,14 @@
+{
+ "bolt_thumb_53": {
+  "span_mm": 43.5,
+  "overlap_mm3": 27.1
+ },
+ "bolt_ring_pinky_80": {
+  "span_mm": 67.2,
+  "overlap_mm3": 71.6
+ },
+ "bolt_wrist_53": {
+  "span_mm": 46.4,
+  "overlap_mm3": 27.6
+ }
+}
