@@ -131,7 +131,7 @@ Build it expecting to adjust it.
 | Folder | What is in it |
 |---|---|
 | [`assets/`](assets/) | every picture used in the README and guides |
-| [`cad/`](cad/) | `stl/` parts to print, `step/` assembly, generators, third-party originals, older designs |
+| [`cad/`](cad/) | `stl/` parts to print, generators and reports |
 | [`docs/`](docs/) | assembly guide, printing tips, design notes, benchmark report, brand files |
 | [`electronics/`](electronics/) | controller board versions |
 | [`software/`](software/) | PC control software: Python controller and browser panel |

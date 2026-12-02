@@ -24,10 +24,10 @@ design's own licence, **CC BY-NC 3.0** (https://creativecommons.org/licenses/by-
 use only, with credit to the original author, Gaël Langevin (InMoov, https://inmoov.fr), and a note of
 what was changed.
 
-Covered by this: `cad/original/**`, the unmodified copies under `cad/prototype/`, and any part
-that is a modification of them (the hand, fingers, thumb, finger covers and wrist parts, and the
-palm cover). Our modifications to those parts are shared under the same CC BY-NC 3.0 terms, because
-the licence requires it.
+Covered by this: the original InMoov files, the hand, fingers, thumb, finger covers and palm cover, and any part
+that is a modification of them. These files are no longer in the current version of this repository (they are
+kept locally), but earlier commits still contain them, so this notice stays. Our modifications to those parts
+are shared under the same CC BY-NC 3.0 terms, because the licence requires it.
 
 Other third-party components keep their own licences: three.js (MIT) and the Outfit, Noto Sans KR and
 IBM Plex Mono typefaces (SIL Open Font License) in `software/`.
